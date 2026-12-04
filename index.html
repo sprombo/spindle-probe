@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spindle probe</title>
+<style>
+  html { background: #fff; color: #000; }
+  body { font-family: Georgia, "Bookerly", serif; font-size: 20px; line-height: 1.45; margin: 0 auto; padding: 16px; max-width: 46em; background: #fff; color: #000; }
+  h1 { font-size: 1.6em; margin: 0.2em 0 0.1em; }
+  h2 { font-size: 1.2em; margin: 1.4em 0 0.4em; border-bottom: 2px solid #000; }
+  p { margin: 0.4em 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85em; }
+  td { border-top: 1px solid #000; padding: 4px 6px; vertical-align: top; word-break: break-word; }
+  td.k { width: 38%; font-weight: bold; }
+  .ok { font-weight: bold; }
+  button { font: inherit; font-size: 1em; padding: 12px 18px; margin: 6px 6px 6px 0; border: 2px solid #000; background: #fff; color: #000; border-radius: 6px; }
+  #summary { font-family: "Courier New", monospace; font-size: 0.8em; border: 2px solid #000; padding: 8px; word-break: break-all; }
+  .ramp { display: table; width: 100%; table-layout: fixed; height: 48px; margin: 6px 0; }
+  .ramp span { display: table-cell; }
+  #pad { width: 100%; height: 260px; border: 2px solid #000; touch-action: none; display: block; }
+  .flexbox { display: -webkit-box; display: flex; }
+  .flexbox div { border: 1px solid #000; padding: 4px; margin-right: 4px; }
+  .gridbox { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .gridbox div { border: 1px solid #000; padding: 4px; }
+  .fonts p { margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Spindle browser probe</h1>
+<p>Open this once on the Scribe. Results fill in below. Then tap the test buttons, and send Claude a photo of the summary box at the bottom (or the whole page).</p>
+<p id="js-status"><b>JavaScript:</b> not running (if this text stays, scripts are off or failed).</p>
+
+<h2>1. Automatic checks</h2>
+<table id="results"><tbody></tbody></table>
+
+<h2>2. Layout support (look, don't measure)</h2>
+<p>Flexbox: three boxes in a row = works.</p>
+<div class="flexbox"><div>one</div><div>two</div><div>three</div></div>
+<p>Grid: three equal columns = works.</p>
+<div class="gridbox"><div>A</div><div>B</div><div>C</div></div>
+
+<h2>3. Gray ramp (16 steps)</h2>
+<p>Count how many distinct steps you can see between black and white.</p>
+<div class="ramp" id="ramp"></div>
+
+<h2>4. Fonts on this device</h2>
+<div class="fonts">
+  <p style="font-family: Bookerly, serif">Bookerly: The quick brown fox jumps.</p>
+  <p style="font-family: Georgia, serif">Georgia: The quick brown fox jumps.</p>
+  <p style="font-family: 'Noto Serif', serif">Noto Serif: The quick brown fox jumps.</p>
+  <p style="font-family: serif">generic serif: The quick brown fox jumps.</p>
+  <p style="font-family: sans-serif">generic sans-serif: The quick brown fox jumps.</p>
+  <p style="font-family: monospace">generic monospace: The quick brown fox jumps.</p>
+</div>
+
+<h2>5. Audio test</h2>
+<p>Connect Bluetooth headphones in Kindle settings first, then tap Play. You should hear a 3-second tone.</p>
+<button type="button" id="play-audio">Play tone (audio element)</button>
+<button type="button" id="play-webaudio">Play tone (Web Audio)</button>
+<button type="button" id="speak">Speak a sentence (built-in voice)</button>
+<p id="audio-log">Audio log: nothing yet.</p>
+
+<h2>6. Pen and finger test</h2>
+<p>Draw in the box with the pen, then with a finger.</p>
+<canvas id="pad" width="800" height="260"></canvas>
+<p id="pen-log">Pen log: nothing yet.</p>
+<button type="button" id="clear-pad">Clear box</button>
+
+<h2>7. Refresh test</h2>
+<p>Tap to swap the block below between dense text and white. Watch for ghosting or a full black flash.</p>
+<button type="button" id="swap">Swap block</button>
+<div id="swapbox" style="border:2px solid #000; padding:8px; min-height:160px;"></div>
+
+<h2>8. Summary (photograph this)</h2>
+<div id="summary">Waiting for scripts...</div>
+
+<script>
+(function () {
+  var rows = [];
+  var tbody = document.getElementById('results').getElementsByTagName('tbody')[0];
+  var short = {};
+  function add(key, val, code) {
+    var tr = document.createElement('tr');
+    var a = document.createElement('td'); a.className = 'k'; a.appendChild(document.createTextNode(key));
+    var b = document.createElement('td'); b.appendChild(document.createTextNode(String(val)));
+    tr.appendChild(a); tr.appendChild(b); tbody.appendChild(tr);
+    if (code) { short[code] = val; renderSummary(); }
+  }
+  function yn(v) { return v ? 'yes' : 'no'; }
+  function tryit(fn) { try { return fn(); } catch (e) { return 'error: ' + (e && e.message ? e.message : e); } }
+  function mq(q) { try { return window.matchMedia ? window.matchMedia(q).matches : 'no matchMedia'; } catch (e) { return 'error'; } }
+  function renderSummary() {
+    var out = [];
+    for (var k in short) { if (short.hasOwnProperty(k)) out.push(k + '=' + short[k]); }
+    document.getElementById('summary').innerHTML = '';
+    document.getElementById('summary').appendChild(document.createTextNode(out.join(' | ')));
+  }
+
+  document.getElementById('js-status').innerHTML = '<b>JavaScript:</b> running.';
+
+  var t0 = (window.performance && performance.timing) ? performance.timing.navigationStart : null;
+
+  add('User agent', navigator.userAgent, 'ua');
+  var cm = navigator.userAgent.match(/Chrom(e|ium)\/([0-9.]+)/);
+  add('Chromium version', cm ? cm[2] : 'not in UA', 'chr');
+  add('Viewport (CSS px)', window.innerWidth + ' x ' + window.innerHeight, 'vp');
+  add('Screen (CSS px)', screen.width + ' x ' + screen.height, 'scr');
+  add('Device pixel ratio', window.devicePixelRatio, 'dpr');
+  add('Color depth', screen.colorDepth, 'cd');
+  add('Media: (color)', mq('(color)'), 'mcol');
+  add('Media: (monochrome)', mq('(monochrome)'), 'mono');
+  add('Media: (update: slow)', mq('(update: slow)'), 'upd');
+  add('Media: (hover: hover)', mq('(hover: hover)'), 'hov');
+  add('Media: (pointer: fine)', mq('(pointer: fine)'), 'ptr');
+  add('Media: prefers dark', mq('(prefers-color-scheme: dark)'), 'dark');
+
+  add('localStorage', tryit(function () { localStorage.setItem('spx', '1'); var v = localStorage.getItem('spx'); localStorage.removeItem('spx'); return yn(v === '1'); }), 'ls');
+  add('sessionStorage', tryit(function () { sessionStorage.setItem('spx', '1'); return yn(sessionStorage.getItem('spx') === '1'); }), 'ss');
+  add('Cookies', tryit(function () { document.cookie = 'spx=1; path=/; max-age=60'; return yn(document.cookie.indexOf('spx=1') !== -1); }), 'ck');
+  add('IndexedDB', yn(!!window.indexedDB), 'idb');
+  add('fetch', yn(!!window.fetch), 'fe');
+  add('ReadableStream (streamed replies)', yn(!!window.ReadableStream), 'rs');
+  add('TextDecoder', yn(!!window.TextDecoder), 'td');
+  add('EventSource (server push)', yn(!!window.EventSource), 'es');
+  add('WebSocket', yn(!!window.WebSocket), 'ws');
+  add('Service worker', yn('serviceWorker' in navigator), 'sw');
+  add('WebAssembly', yn(typeof WebAssembly === 'object'), 'wasm');
+  add('Promise', yn(typeof Promise === 'function'), 'pr');
+  add('async/await', tryit(function () { new Function('return (async function(){ await 1; })'); return 'yes'; }), 'aa');
+  add('ES2020 (?. and ??)', tryit(function () { new Function('var a = {}; return a?.b ?? 1;'); return 'yes'; }), 'es20');
+  add('CSS.supports', yn(!!(window.CSS && CSS.supports)), 'csss');
+  if (window.CSS && CSS.supports) {
+    add('CSS flex', yn(CSS.supports('display', 'flex')), 'cfl');
+    add('CSS grid', yn(CSS.supports('display', 'grid')), 'cgr');
+    add('CSS position: sticky', yn(CSS.supports('position', 'sticky')), 'cst');
+    add('CSS columns', yn(CSS.supports('column-count', '2')), 'ccol');
+    add('CSS scroll-snap', yn(CSS.supports('scroll-snap-type', 'x mandatory')), 'csn');
+  }
+  add('Pointer events', yn(!!window.PointerEvent), 'pe');
+  add('Touch events', yn('ontouchstart' in window), 'te');
+  add('Max touch points', navigator.maxTouchPoints, 'mtp');
+  add('Audio element', yn(!!window.HTMLAudioElement), 'ae');
+  var au = tryit(function () { return document.createElement('audio'); });
+  if (au && au.canPlayType) {
+    add('Can play MP3', au.canPlayType('audio/mpeg') || 'no', 'mp3');
+    add('Can play AAC/M4A', au.canPlayType('audio/mp4; codecs="mp4a.40.2"') || 'no', 'aac');
+    add('Can play Opus', au.canPlayType('audio/ogg; codecs="opus"') || 'no', 'opus');
+    add('Can play WAV', au.canPlayType('audio/wav') || 'no', 'wav');
+  }
+  add('Web Audio', yn(!!(window.AudioContext || window.webkitAudioContext)), 'wa');
+  add('Media Session', yn('mediaSession' in navigator), 'ms');
+  add('Speech synthesis', yn('speechSynthesis' in window), 'tts');
+  add('Online', navigator.onLine, 'on');
+  add('Language', navigator.language, 'lang');
+  add('Time zone', tryit(function () { return Intl.DateTimeFormat().resolvedOptions().timeZone; }), 'tz');
+  add('Memory hint (GB)', navigator.deviceMemory || 'not exposed', 'mem');
+  add('CPU cores hint', navigator.hardwareConcurrency || 'not exposed', 'cpu');
+
+  // Speed: a fixed CPU loop
+  var s = Date.now(), x = 0;
+  for (var i = 0; i < 3000000; i++) { x += i % 7; }
+  add('CPU loop (ms, lower is faster)', Date.now() - s, 'loop');
+
+  window.addEventListener('load', function () {
+    if (t0) { add('Page load (ms)', Date.now() - t0, 'load'); }
+    if ('speechSynthesis' in window) {
+      setTimeout(function () {
+        var v = tryit(function () { return speechSynthesis.getVoices().length; });
+        add('Speech voices', v, 'voices');
+      }, 1500);
+    }
+  });
+
+  // Gray ramp
+  var ramp = document.getElementById('ramp');
+  for (var g = 0; g < 16; g++) {
+    var sp = document.createElement('span');
+    var c = Math.round(g * 255 / 15);
+    sp.style.background = 'rgb(' + c + ',' + c + ',' + c + ')';
+    ramp.appendChild(sp);
+  }
+
+  // Audio tests
+  var alog = document.getElementById('audio-log');
+  function alogf(m) { alog.innerHTML = ''; alog.appendChild(document.createTextNode('Audio log: ' + m)); short.audio = m; renderSummary(); }
+  function toneWav() {
+    var rate = 8000, secs = 3, n = rate * secs;
+    var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function w(o, str) { for (var j = 0; j < str.length; j++) v.setUint8(o + j, str.charCodeAt(j)); }
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var k = 0; k < n; k++) { v.setInt16(44 + k * 2, Math.sin(2 * Math.PI * 440 * k / rate) * 8000, true); }
+    var bytes = new Uint8Array(buf), bin = '';
+    for (var b = 0; b < bytes.length; b++) bin += String.fromCharCode(bytes[b]);
+    return 'data:audio/wav;base64,' + btoa(bin);
+  }
+  document.getElementById('play-audio').onclick = function () {
+    try {
+      var a = new Audio(toneWav());
+      a.onplaying = function () { alogf('element playing (did you hear it?)'); };
+      a.onended = function () { alogf('element ended normally (did you hear it?)'); };
+      a.onerror = function () { alogf('element error code ' + (a.error ? a.error.code : '?')); };
+      var p = a.play();
+      if (p && p.catch) p.catch(function (e) { alogf('element play() rejected: ' + e.name); });
+      alogf('element play() called');
+    } catch (e) { alogf('element exception: ' + e.message); }
+  };
+  document.getElementById('play-webaudio').onclick = function () {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { alogf('no Web Audio'); return; }
+      var ctx = new AC(), o = ctx.createOscillator(), gn = ctx.createGain();
+      gn.gain.value = 0.2; o.frequency.value = 440; o.connect(gn); gn.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 3);
+      alogf('webaudio started, state ' + ctx.state + ' (did you hear it?)');
+    } catch (e) { alogf('webaudio exception: ' + e.message); }
+  };
+  document.getElementById('speak').onclick = function () {
+    try {
+      if (!('speechSynthesis' in window)) { alogf('no speech synthesis'); return; }
+      var u = new SpeechSynthesisUtterance('Good morning. This is your Spindle edition, read aloud.');
+      u.onstart = function () { alogf('speech started (did you hear it?)'); };
+      u.onend = function () { alogf('speech ended (did you hear it?)'); };
+      u.onerror = function (e) { alogf('speech error ' + (e.error || '')); };
+      speechSynthesis.speak(u);
+      alogf('speech requested, voices ' + speechSynthesis.getVoices().length);
+    } catch (e) { alogf('speech exception: ' + e.message); }
+  };
+
+  // Pen pad
+  var pad = document.getElementById('pad'), ctx2 = pad.getContext ? pad.getContext('2d') : null;
+  var plog = document.getElementById('pen-log'), drawing = false, seen = {}, maxP = 0, count = 0;
+  function pos(e) { var r = pad.getBoundingClientRect(); return { x: (e.clientX - r.left) * pad.width / r.width, y: (e.clientY - r.top) * pad.height / r.height }; }
+  function plogf() {
+    var types = []; for (var t in seen) if (seen.hasOwnProperty(t)) types.push(t);
+    var m = 'types [' + types.join(',') + '], events ' + count + ', max pressure ' + maxP;
+    plog.innerHTML = ''; plog.appendChild(document.createTextNode('Pen log: ' + m)); short.pen = m; renderSummary();
+  }
+  if (window.PointerEvent && ctx2) {
+    pad.addEventListener('pointerdown', function (e) { drawing = true; seen[e.pointerType || '?'] = 1; var p = pos(e); ctx2.beginPath(); ctx2.moveTo(p.x, p.y); e.preventDefault(); });
+    pad.addEventListener('pointermove', function (e) { if (!drawing) return; count++; if (e.pressure > maxP) maxP = e.pressure; var p = pos(e); ctx2.lineWidth = 1 + 4 * (e.pressure || 0.5); ctx2.lineTo(p.x, p.y); ctx2.stroke(); e.preventDefault(); });
+    pad.addEventListener('pointerup', function () { drawing = false; plogf(); });
+  } else if (ctx2) {
+    pad.addEventListener('touchstart', function (e) { drawing = true; seen.touch = 1; var p = pos(e.touches[0]); ctx2.beginPath(); ctx2.moveTo(p.x, p.y); e.preventDefault(); });
+    pad.addEventListener('touchmove', function (e) { count++; var p = pos(e.touches[0]); ctx2.lineTo(p.x, p.y); ctx2.stroke(); e.preventDefault(); });
+    pad.addEventListener('touchend', function () { drawing = false; plogf(); });
+  }
+  document.getElementById('clear-pad').onclick = function () { if (ctx2) ctx2.clearRect(0, 0, pad.width, pad.height); };
+
+  // Refresh swap
+  var dense = '';
+  for (var d = 0; d < 12; d++) dense += 'Dense line of text for ghosting check, number ' + d + '. ';
+  var box = document.getElementById('swapbox'), on = true;
+  box.appendChild(document.createTextNode(dense));
+  document.getElementById('swap').onclick = function () { on = !on; box.innerHTML = ''; if (on) box.appendChild(document.createTextNode(dense)); };
+
+  renderSummary();
+})();
+</script>
+</body>
+</html>
