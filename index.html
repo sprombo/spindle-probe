@@ -62,6 +62,16 @@
 <button type="button" id="speak">Speak a sentence (built-in voice)</button>
 <p id="audio-log">Audio log: nothing yet.</p>
 
+<h2>5b. Real audio files (2 minutes of beeps)</h2>
+<p>One short beep each second, a higher beep every 10 seconds. Tap one, listen a few seconds, then use Pause before trying the other.</p>
+<button type="button" id="play-mp3">Play MP3 file</button>
+<button type="button" id="play-opus">Play Opus file</button>
+<button type="button" id="pause-file">Pause</button>
+<p id="file-log">File log: nothing yet.</p>
+<p><b>Sleep test:</b> start the MP3, then press the power button so the screen sleeps. Wait about 30 seconds, wake it, and come back here. Note whether the beeps kept going while asleep. The line below also records it.</p>
+<p id="sleep-log">Sleep log: nothing yet.</p>
+<p><b>Navigation test:</b> with the MP3 playing, tap <a href="page2.html">go to page 2</a> and note whether the beeps stop.</p>
+
 <h2>6. Pen and finger test</h2>
 <p>Draw in the box with the pen, then with a finger.</p>
 <canvas id="pad" width="800" height="260"></canvas>
@@ -230,6 +240,47 @@
       alogf('speech requested, voices ' + speechSynthesis.getVoices().length);
     } catch (e) { alogf('speech exception: ' + e.message); }
   };
+
+  // Real file playback + sleep detection
+  var flog = document.getElementById('file-log'), slog = document.getElementById('sleep-log');
+  var player = null, startWall = 0, startPos = 0, hiddenAt = 0, hiddenPos = 0, lastTick = Date.now();
+  function setText(el, m) { el.innerHTML = ''; el.appendChild(document.createTextNode(m)); }
+  function playFile(src, code) {
+    try {
+      if (player) { player.pause(); }
+      player = new Audio(src);
+      player.preload = 'auto';
+      player.onplaying = function () { startWall = Date.now(); startPos = player.currentTime; setText(flog, 'File log: ' + code + ' playing'); short[code] = 'playing'; renderSummary(); };
+      player.onerror = function () { setText(flog, 'File log: ' + code + ' error code ' + (player.error ? player.error.code : '?')); short[code] = 'error ' + (player.error ? player.error.code : '?'); renderSummary(); };
+      player.onstalled = function () { setText(flog, 'File log: ' + code + ' stalled (network)'); };
+      var p = player.play();
+      if (p && p.catch) p.catch(function (e) { setText(flog, 'File log: ' + code + ' play() rejected: ' + e.name); short[code] = 'rejected ' + e.name; renderSummary(); });
+      setText(flog, 'File log: ' + code + ' loading...');
+    } catch (e) { setText(flog, 'File log: ' + code + ' exception ' + e.message); }
+  }
+  document.getElementById('play-mp3').onclick = function () { playFile('tone.mp3', 'mp3play'); };
+  document.getElementById('play-opus').onclick = function () { playFile('tone.opus', 'opusplay'); };
+  document.getElementById('pause-file').onclick = function () { if (player) { player.pause(); setText(flog, 'File log: paused at ' + Math.round(player.currentTime) + 's'); } };
+  function sleepReport(reason) {
+    if (!player || player.paused && !hiddenAt) return;
+    var wall = Math.round((Date.now() - hiddenAt) / 1000), moved = Math.round(player.currentTime - hiddenPos);
+    var m = reason + ': away ' + wall + 's, audio advanced ' + moved + 's, now ' + (player.paused ? 'paused' : 'playing');
+    setText(slog, 'Sleep log: ' + m); short.sleep = m; renderSummary(); hiddenAt = 0;
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { hiddenAt = Date.now(); hiddenPos = player ? player.currentTime : 0; }
+    else if (hiddenAt) { sleepReport('hidden/visible'); }
+  });
+  // Fallback: detect a frozen-page gap even if visibilitychange never fires
+  setInterval(function () {
+    var now = Date.now();
+    if (now - lastTick > 8000 && player) {
+      var gap = Math.round((now - lastTick) / 1000);
+      var m = 'timer gap ' + gap + 's (page was frozen), audio now at ' + Math.round(player.currentTime) + 's, ' + (player.paused ? 'paused' : 'playing');
+      setText(slog, 'Sleep log: ' + m); short.sleepgap = m; renderSummary();
+    }
+    lastTick = now;
+  }, 1000);
 
   // Pen pad
   var pad = document.getElementById('pad'), ctx2 = pad.getContext ? pad.getContext('2d') : null;
