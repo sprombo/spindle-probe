@@ -1,0 +1,43 @@
+# Deploys the Editors' Room Worker to Cloudflare whenever its code changes.
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
+#   ANTHROPIC_API_KEY, DESK_TOKEN, ROOM_PASSPHRASE
+name: Deploy Editors' Room
+on:
+  push:
+    branches: [main]
+    paths: ["editors-room/**", ".github/workflows/editors-room.yml"]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Skip quietly until the Cloudflare secrets exist.
+      - id: check
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -n "$CF" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "Cloudflare secrets not set yet; skipping."; fi
+      - if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v6
+      - if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.check.outputs.ready == 'true'
+        run: npm install
+        working-directory: editors-room
+      - if: steps.check.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: editors-room
+          secrets: |
+            ANTHROPIC_API_KEY
+            DESK_TOKEN
+            ROOM_PASSPHRASE
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DESK_TOKEN: ${{ secrets.DESK_TOKEN }}
+          ROOM_PASSPHRASE: ${{ secrets.ROOM_PASSPHRASE }}
