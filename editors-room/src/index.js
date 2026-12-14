@@ -1,9 +1,11 @@
-// The Editors' Room for The Daily Spark.
+// The Daily Spark's one Worker: serves the paper and runs the Editors' Room.
 //
-// A Kindle-friendly chat with the paper's staff. No JavaScript in the pages:
-// plain HTML forms post here, the Worker asks Claude, saves the exchange to a
-// private GitHub repo (the "desk"), and redirects back to the conversation.
-// The morning edition run reads the desk to pick up feedback.
+// The paper is static files (daily/, brand/) bundled as Worker assets. With
+// LOCK_SITE on, every page needs the passphrase cookie, so the paper is private.
+// The Editors' Room is a Kindle-friendly chat with the paper's staff. No
+// JavaScript: plain HTML forms post to /room/say, the Worker asks Claude, saves
+// the exchange to desk/room/ in the private repo, and redirects back to the
+// conversation. The morning edition run reads desk/room/ for feedback.
 
 import Anthropic from "@anthropic-ai/sdk";
 import { BRIEF } from "./brief.js";
@@ -21,15 +23,23 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
-      if (request.method === "GET" && url.pathname === "/") return await roomPage(request, env, url, todayIn(env));
-      if (request.method === "GET" && url.pathname === "/day") {
+      const p = url.pathname;
+      if (p === "/room/health") return new Response("ok");
+      if (request.method === "POST" && p === "/room/say") return await say(request, env);
+      if (p === "/room") return redirect("/room/");
+      if (request.method === "GET" && p === "/room/") return await roomPage(request, env, url, todayIn(env));
+      if (request.method === "GET" && p === "/room/day") {
         const d = url.searchParams.get("d") || "";
         if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return html(simplePage("Not found", "<p>No such day.</p>"), 404);
         return await roomPage(request, env, url, d);
       }
-      if (request.method === "POST" && url.pathname === "/say") return await say(request, env);
-      if (url.pathname === "/health") return new Response("ok");
-      return html(simplePage("Not found", "<p>Nothing here.</p>"), 404);
+      if (p.startsWith("/room/")) return html(simplePage("Not found", "<p>Nothing here.</p>"), 404);
+      if (p === "/" || p === "/index.html") return redirect("/daily/");
+      // The paper itself.
+      if (env.LOCK_SITE === "true" && !(await isAuthed(request, env))) {
+        return html(loginPage(env, "", safeBack(p + url.search)), 401);
+      }
+      return env.ASSETS.fetch(request);
     } catch (err) {
       console.error(err);
       return html(simplePage("Something broke", `<p>The Editors' Room hit a problem: ${esc(String(err && err.message || err))}</p><p>Please try again in a minute.</p>`), 500);
@@ -57,13 +67,13 @@ function normalizePass(s) {
 // ---------- pages ----------
 
 async function roomPage(request, env, url, day) {
-  if (!(await isAuthed(request, env))) return html(loginPage(env, "", url.searchParams.get("back") || ""), 401);
-  const back = safeBack(env, url.searchParams.get("back"));
+  if (!(await isAuthed(request, env))) return html(loginPage(env, "", safeBack(url.searchParams.get("back"))), 401);
+  const back = safeBack(url.searchParams.get("back"));
   const today = todayIn(env);
   const { log } = await readDay(env, day);
   const turns = log.turns;
   const parts = [];
-  parts.push(`<p class=lab><a href="${esc(env.SITE_PREFIX)}daily/">The Daily Spark</a> · The Editors' Room</p>`);
+  parts.push(`<p class=lab><a href="/daily/">The Daily Spark</a> · The Editors' Room</p>`);
   if (back) parts.push(`<p><a class=go href="${esc(back)}">&larr; Back to what you were reading</a></p>`);
   parts.push(`<h2>The Editors' Room</h2>`);
   parts.push(`<p class=by>${day === today ? "Today" : esc(prettyDate(day))} · everything here is saved for the morning edition team</p>`);
@@ -87,12 +97,12 @@ async function roomPage(request, env, url, day) {
   }
   const prev = shiftDay(day, -1);
   const next = shiftDay(day, 1);
-  parts.push(`<div class=pager><a href="/day?d=${prev}">&larr; ${esc(prettyDate(prev))}</a>${day < today ? `<a href="${next === today ? "/" : "/day?d=" + next}">${next === today ? "Today" : esc(prettyDate(next))} &rarr;</a>` : "<span></span>"}</div>`);
+  parts.push(`<div class=pager><a href="/room/day?d=${prev}">&larr; ${esc(prettyDate(prev))}</a>${day < today ? `<a href="${next === today ? "/room/" : "/room/day?d=" + next}">${next === today ? "Today" : esc(prettyDate(next))} &rarr;</a>` : "<span></span>"}</div>`);
   return html(shell("The Editors' Room", parts.join("\n")));
 }
 
 function roomForm(back) {
-  return `<form class=room method=post action="/say">
+  return `<form class=room method=post action="/room/say">
 <input type=hidden name=from value="${esc(back || "")}">
 <label for=msg>Say something to the editors</label>
 <textarea id=msg name=msg rows=4 required></textarea>
@@ -103,9 +113,9 @@ function roomForm(back) {
 
 function loginPage(env, msg, from) {
   return shell("The Editors' Room", `
-<h2>The Editors' Room</h2>
-<p>This room is private. Type the passphrase once and this Kindle will remember it.</p>
-<form class=room method=post action="/say">
+<h2>The Daily Spark</h2>
+<p>The Daily Spark is private. Type the passphrase once and this Kindle will remember it.</p>
+<form class=room method=post action="/room/say">
 <input type=hidden name=msg value="${esc(msg)}">
 <input type=hidden name=from value="${esc(from)}">
 <label for=key>Passphrase</label>
@@ -120,7 +130,7 @@ ${msg ? `<p class=src>Your message is held on this page and will be sent once yo
 async function say(request, env) {
   const form = await request.formData();
   const msg = String(form.get("msg") || "").trim().slice(0, 8000);
-  const from = safeBack(env, String(form.get("from") || ""));
+  const from = safeBack(String(form.get("from") || ""));
   const key = form.get("key");
   const headers = new Headers();
 
@@ -128,20 +138,25 @@ async function say(request, env) {
   if (!authed && key != null) {
     if (env.ROOM_PASSPHRASE && normalizePass(key) === normalizePass(env.ROOM_PASSPHRASE)) {
       authed = true;
-      headers.append("Set-Cookie", `room=${await passCookieValue(env)}; Max-Age=31536000; Path=/; Secure; HttpOnly; SameSite=None`);
+      headers.append("Set-Cookie", `room=${await passCookieValue(env)}; Max-Age=31536000; Path=/; Secure; HttpOnly; SameSite=Lax`);
     } else {
-      return html(loginPage(env, msg, from).replace("<h2>The Editors' Room</h2>", "<h2>The Editors' Room</h2><p><b>That passphrase didn't match. Try again?</b></p>"), 401);
+      return html(loginPage(env, msg, from).replace("<h2>The Daily Spark</h2>", "<h2>The Daily Spark</h2><p><b>That passphrase didn't match. Try again?</b></p>"), 401);
     }
   }
   if (!authed) return html(loginPage(env, msg, from), 401);
 
-  if (msg) await handleMessage(env, msg, from);
+  if (!msg) {
+    // Just unlocking: go back to the page they wanted.
+    headers.set("Location", from || "/daily/");
+    return new Response(null, { status: 303, headers });
+  }
+  await handleMessage(env, request, msg, from);
 
-  headers.set("Location", "/" + (from ? "?back=" + encodeURIComponent(from) : "") + "#latest");
+  headers.set("Location", "/room/" + (from ? "?back=" + encodeURIComponent(from) : "") + "#latest");
   return new Response(null, { status: 303, headers });
 }
 
-async function handleMessage(env, msg, from) {
+async function handleMessage(env, request, msg, from) {
   const day = todayIn(env);
   const { log, sha } = await readDay(env, day);
   const now = new Date();
@@ -150,7 +165,7 @@ async function handleMessage(env, msg, from) {
   const lastUser = [...log.turns].reverse().find((t) => t.role === "user");
   if (lastUser && lastUser.text === msg && now - new Date(lastUser.at) < 3 * 60 * 1000) return;
 
-  const page = from ? await fetchPage(from) : null;
+  const page = from ? await fetchPage(env, request, from) : null;
   const userTurn = { role: "user", text: msg, at: now.toISOString(), time: timeIn(env, now) };
   if (from) userTurn.page = from;
   if (page && page.title) userTurn.page_title = page.title;
@@ -202,7 +217,7 @@ async function askEditors(env, history, msg, page, from, now) {
   }
   let current = `[${prettyDate(todayIn(env))}, ${timeIn(env, now)} Pacific]\n`;
   if (page) {
-    current += `The reader sent this from the page "${page.title}" (${from}). Its text:\n<page>\n${page.text}\n</page>\n`;
+    current += `The reader sent this from the page "${page.title}" (${from} on the paper's site). Its text:\n<page>\n${page.text}\n</page>\n`;
     if (page.truncated) current += `(The page was longer than ${PAGE_CHAR_LIMIT} characters; only the start is shown.)\n`;
   } else if (from) {
     current += `The reader sent this from ${from} (page text unavailable).\n`;
@@ -288,7 +303,7 @@ function ghHeaders(env) {
 }
 
 function ghBase(env) {
-  return (env.GITHUB_API || "https://api.github.com") + "/repos/" + env.DESK_REPO + "/contents/";
+  return (env.GITHUB_API || "https://api.github.com") + "/repos/" + env.DESK_REPO + "/contents/" + (env.DESK_DIR || "desk/");
 }
 
 async function readDeskFile(env, path) {
@@ -341,14 +356,18 @@ async function appendTurns(env, day, log, sha, turns, cost) {
 
 // ---------- page context ----------
 
-function safeBack(env, s) {
+// Only paths on this site, so redirects can't be pointed elsewhere.
+function safeBack(s) {
   s = String(s || "");
-  return s.startsWith(env.SITE_PREFIX) && !/[\s"<>]/.test(s) ? s : "";
+  return /^\/(daily|brand)\/[A-Za-z0-9._\/-]*(\?[A-Za-z0-9=&._-]*)?$/.test(s) && !s.includes("..") ? s : "";
 }
 
-async function fetchPage(url) {
+async function fetchPage(env, request, path) {
   try {
-    const r = await fetch(url, { headers: { "User-Agent": "spark-editors-room" } });
+    let r = await env.ASSETS.fetch(new Request(new URL(path, request.url)));
+    if (r.status >= 300 && r.status < 400 && r.headers.get("Location")) {
+      r = await env.ASSETS.fetch(new Request(new URL(r.headers.get("Location"), request.url)));
+    }
     if (!r.ok) return null;
     const raw = await r.text();
     const title = decodeEntities(((raw.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "").trim());
@@ -474,6 +493,10 @@ function shell(title, body) {
 
 function simplePage(title, body) {
   return shell(title, `<h2>${esc(title)}</h2>${body}`);
+}
+
+function redirect(to) {
+  return new Response(null, { status: 302, headers: { Location: to } });
 }
 
 function html(body, status = 200) {

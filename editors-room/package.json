@@ -1,10 +1,11 @@
 {
-  "name": "editors-room",
+  "name": "spark",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "site": "rm -rf _site && mkdir _site && cp -r ../daily ../brand _site/",
+    "dev": "npm run site && wrangler dev",
+    "deploy": "npm run site && wrangler deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0"

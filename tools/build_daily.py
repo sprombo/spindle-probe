@@ -17,10 +17,11 @@ No JavaScript, no external requests, no tracking.
 """
 import glob, html, os, re, runpy, sys
 
-# The Editors' Room (editors-room/ Worker). Every page gets a small form at the
-# bottom that posts to it. Leave empty to build pages without the box.
-ROOM_URL = ""
-SITE_URL = "https://sprombo.github.io/spindle-probe/"
+# The Editors' Room. The paper and the room are served by one Cloudflare Worker
+# (editors-room/), so these are site paths. Every page gets a small form at the
+# bottom that posts to the room. Set ROOM_URL = "" to build pages without it.
+ROOM_URL = "/room/"
+SITE_URL = "/"
 
 NAME = "The Daily Spark"
 MOTTO = "Energize. Inform. Respect."
