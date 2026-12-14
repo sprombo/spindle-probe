@@ -10,6 +10,11 @@ Target: Kindle Scribe stock browser (Chromium 80, 930 CSS px wide,
 """
 import html, os, runpy, sys
 
+# The Editors' Room (editors-room/ Worker). Every page gets a small form at the
+# bottom that posts to it. Leave empty to build pages without the box.
+ROOM_URL = ""
+SITE_URL = "https://sprombo.github.io/spindle-probe/"
+
 CSS = """
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -40,6 +45,11 @@ h4{font-size:22px;margin:22px 0 4px}
 .pager a{border:2px solid #000;padding:12px 18px;text-decoration:none;font-size:20px;max-width:48%}
 .end{text-align:center;font-style:italic;margin-top:28px}
 p{margin:0 0 14px}
+.room{border-top:4px double #000;margin-top:34px;padding-top:12px}
+.room label{display:block;font-weight:bold;margin-bottom:6px}
+.room textarea{display:block;width:100%;font:22px/1.4 Georgia,serif;border:2px solid #000;padding:10px;margin-bottom:10px;background:#fff;color:#000}
+.room button{font:21px Georgia,serif;border:3px solid #000;background:#fff;color:#000;padding:12px 22px;margin-right:14px}
+.room small{display:block;font-size:17px;color:#333;margin-top:8px}
 """
 
 def e(s):
@@ -55,7 +65,20 @@ def para(text):
         out.append("<p>%s</p>" % p)
     return "\n".join(out)
 
-def page(title, body, ed):
+def room_box(path):
+    """Kindle-friendly form that sends a note to the Editors' Room."""
+    if not ROOM_URL or not path:
+        return ""
+    return ("<form class=room method=post action='%ssay'>"
+            "<input type=hidden name=from value='%s'>"
+            "<label for=msg>Talk to the Editors' Room</label>"
+            "<textarea id=msg name=msg rows=3 required></textarea>"
+            "<button type=submit>Send to the Editors</button><a href='%s'>Open the room</a>"
+            "<small>Questions, feedback, requests. Saved for tomorrow's edition team. Replies take up to a minute.</small>"
+            "</form>" % (e(ROOM_URL), e(SITE_URL + path), e(ROOM_URL)))
+
+def page(title, body, ed, path=None):
+    body += room_box(path)
     return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
             "<meta name=robots content='noindex,nofollow'>"
@@ -102,7 +125,7 @@ def build(path):
     fb.append("<a href='colophon.html'>Colophon<small>Sources read, notes and corrections</small></a></div>")
     fb.append("<p class=end>%s</p>" % e(ed["front_note"]))
     with open(os.path.join(outdir, "index.html"), "w") as f:
-        f.write(page("The Daily Spindle · " + ed["dateline"], "\n".join(fb), ed))
+        f.write(page("The Daily Spindle · " + ed["dateline"], "\n".join(fb), ed, "daily/%s/" % date))
 
     # Section pages: condensed versions
     for si, s in enumerate(sections):
@@ -117,7 +140,7 @@ def build(path):
         nxt = ("sec%d.html" % (si + 2), sections[si + 1]["name"]) if si + 1 < len(sections) else ("colophon.html", "Colophon")
         b.append(pager(prev, nxt))
         with open(os.path.join(outdir, "sec%d.html" % (si + 1)), "w") as f:
-            f.write(page(s["name"] + " · The Daily Spindle", "\n".join(b), ed))
+            f.write(page(s["name"] + " · The Daily Spindle", "\n".join(b), ed, "daily/%s/sec%d.html" % (date, si + 1)))
 
     # Story pages: full versions
     for i, st in enumerate(order):
@@ -138,7 +161,7 @@ def build(path):
         nxt = (order[i + 1]["_file"], "Next story") if i + 1 < len(order) else ("colophon.html", "Colophon")
         b.append(pager(prev, nxt))
         with open(os.path.join(outdir, st["_file"]), "w") as f:
-            f.write(page(st["headline"], "\n".join(b), ed))
+            f.write(page(st["headline"], "\n".join(b), ed, "daily/%s/%s" % (date, st["_file"])))
 
     # Colophon
     b = ["<p class=lab><a href='index.html'>The Daily Spindle</a> · %s</p>" % e(ed["dateline"]),
@@ -147,7 +170,7 @@ def build(path):
          "<p class=end>That's the whole edition. See you tomorrow.</p>",
          pager(("index.html", "Front page"), None)]
     with open(os.path.join(outdir, "colophon.html"), "w") as f:
-        f.write(page("Colophon · The Daily Spindle", "\n".join(b), ed))
+        f.write(page("Colophon · The Daily Spindle", "\n".join(b), ed, "daily/%s/colophon.html" % date))
 
     # Latest pointer + archive
     eds = sorted([d for d in os.listdir(root) if d[:2] == "20" and os.path.isdir(os.path.join(root, d))], reverse=True)
@@ -156,7 +179,7 @@ def build(path):
             "<div class=toc><a href='%s/'>Today's edition<small>%s</small></a></div>"
             "<h2>Archive</h2><div class=toc>%s</div>" % (eds[0], e(ed["dateline"]), arch))
     with open(os.path.join(root, "index.html"), "w") as f:
-        f.write(page("The Daily Spindle", body, ed))
+        f.write(page("The Daily Spindle", body, ed, "daily/"))
     print("built", outdir, len(order), "stories")
 
 if __name__ == "__main__":

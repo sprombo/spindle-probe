@@ -1,0 +1,18 @@
+# The Editors' Room: a tiny Cloudflare Worker that lets the reader talk to
+# the Daily Spark staff from a Kindle. Secrets (set by the GitHub Action):
+#   ANTHROPIC_API_KEY  Claude API key (prepaid credits = hard spend cap)
+#   DESK_TOKEN         GitHub fine-grained token, contents read/write on DESK_REPO only
+#   ROOM_PASSPHRASE    what the reader types once per device
+name = "editors-room"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+DESK_REPO = "sprombo/spark-desk"
+SITE_PREFIX = "https://sprombo.github.io/spindle-probe/"
+MODEL = "claude-opus-5-5"
+EFFORT = "medium"
+DAILY_CAP_USD = "2.00"
+DAILY_MAX_MESSAGES = "40"
+TIMEZONE = "America/Los_Angeles"
