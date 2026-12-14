@@ -35,6 +35,8 @@ SECTION = {
 
 **The catch:** calm, clear, cold weather is exactly the recipe for valley inversions. NWS Reno warned on Thursday of "hazy mornings and poorer air quality in valleys" this week.
 
+**Monday morning update:** NWS Reno's newest discussion, issued today, makes Saturday the warmest day, near 60 in the western Nevada valleys, then brings wind Sunday ahead of a Pacific storm, with a 40 to 60 percent chance of valley rain and Sierra snow late in the weekend. That's a firmer storm signal than last week's. It also repeats the warning about inversions and hazy air.
+
 **For you:** scrape the windshield before work most mornings. If the valley looks brown by Wednesday, that's the inversion; it's a good week for indoor workouts.""",
    "art": [(SPARKS_CHART, "Sparks highs and lows this week, degrees Fahrenheit, from the NWS point forecast. Monday through Thursday nights dip below the dashed freezing line. The forecast doesn't give weekend lows yet.")],
    "table": [
@@ -48,7 +50,8 @@ SECTION = {
      ["Sun", "Chance of rain, breezy, snow level about 6,000 ft", "55", "n/a"],
    ],
    "full": [
-    ("Right now", """At 4:23 p.m. Sunday the Reno-area station read 36 degrees with 48% humidity, a dewpoint of 18 and dead-calm wind. The barometer sat at 30.3 inches, which is high: a big dome of air is parked over the Great Basin, and that dome is what keeps the storms away."""),
+    ("Monday morning update", """This edition's computer couldn't open the Weather Service's own pages this morning, so the update comes from search results that quote the Reno office's discussion issued Monday, December 14. Its main points: dry and mild all week, 5 to 10 degrees above mid-December averages; valley inversions and light winds that "could create hazy conditions and air quality concerns"; Saturday near 60; then increasing wind Sunday ahead of a Pacific storm, with a 40 to 60 percent chance of valley rain and Sierra snow late in the weekend. The table above is still Sunday afternoon's point forecast; the storm odds are the part that changed."""),
+    ("Right now (Sunday afternoon)", """At 4:23 p.m. Sunday the Reno-area station read 36 degrees with 48% humidity, a dewpoint of 18 and dead-calm wind. The barometer sat at 30.3 inches, which is high: a big dome of air is parked over the Great Basin, and that dome is what keeps the storms away."""),
     ("Why the air may turn hazy", """When the sky is clear and the wind is calm, the ground radiates its heat to space all night. The air touching the ground gets colder than the air a few hundred feet up. Cold air is dense, so it pools in the Truckee Meadows like water in a bowl, with a lid of warmer air on top. That's an inversion.
 
 Normally, air warmed near the ground rises and carries car exhaust and wood smoke away. Under an inversion, the rising stops at the lid. Everything we emit stays in the bowl, a little more each day, until a storm or strong wind stirs it out. Thursday's forecast discussion from NWS Reno said this week's warming trend would bring "inversions" with "hazy mornings and poorer air quality in valleys." The mountains will feel warmer than the valley floor some afternoons. Today's Shop Talk has a longer look at the physics.
@@ -57,13 +60,15 @@ Washoe County's Air Quality Management Division posts burn codes in winter. On a
     ("The weekend system", """The first chance of precipitation in the Sparks forecast is a slight chance of rain and snow Saturday night, with "the snow level dropping overnight," then a chance of rain Sunday with the snow level near 6,000 feet. Sparks sits around 4,400 feet, so as written that's rain for you and snow for the Sierra. NWS Reno said on Thursday that confidence in later-week storm chances was low, so treat Sunday as a maybe until the forecast firms up later this week."""),
    ],
    "watch": "Wednesday's forecast discussion, for whether the weekend storm is gaining confidence, and the Washoe County burn code each morning.",
-   "sources": ["NWS point forecast for Sparks, NV, read Dec 13, 2026, ~4:30 p.m. PST", "NWS Reno Area Forecast Discussion, issued 12:58 p.m. PST Dec 10, 2026"]},
+   "sources": ["NWS point forecast for Sparks, NV, read Dec 13, 2026, ~4:30 p.m. PST", "NWS Reno Area Forecast Discussion, Dec 14, 2026, as quoted in web search results (the NWS page itself was unreachable)", "NWS Reno Area Forecast Discussion, issued 12:58 p.m. PST Dec 10, 2026"]},
 
   {"id": "wx-waterloo", "label": "Forecast · Advisory in effect",
    "headline": "Waterloo wakes up to snow: an advisory until 6 p.m. Monday",
    "condensed": """A **Winter Weather Advisory** covers the Waterloo area from midnight to 6 p.m. Monday. Rain turns to snow overnight, then 1 to 3 inches falls Monday, mostly before 5 p.m. High 35.
 
 Then it turns sharply colder: 18 degrees Tuesday night under clear skies. The rest of the week is mostly sunny, warming to 52 by next Sunday.
+
+**Monday morning update:** NWS St. Louis reissued the advisory at 2:03 a.m.; it still runs until 6 p.m. Snow was falling across the St. Louis area by morning, with roads wet at first and then turning slushy, FOX 2 reported. First Alert 4 counted more than 150 schools and organizations in the region closed, delayed or switched to e-learning. Forecasts range from 1 to 3 inches with locally more, mainly south of I-44; one outlet quoted the Weather Service at half an inch to 2 inches for the metro.
 
 **For your folks:** a slow Monday morning is the safe Monday morning. Tuesday night is a good night to make sure the outdoor faucets are covered.""",
    "full": [
@@ -72,7 +77,7 @@ Then it turns sharply colder: 18 degrees Tuesday night under clear skies. The re
 Tuesday: sunny, high 34. Tuesday night: clear, low 18. Wednesday: sunny, 40, then a 40% chance of rain and snow after midnight. Thursday through Saturday: mostly sunny, highs 38 to 46. Sunday: sunny and 52."""),
     ("Why the snow is heavy and wet", """Temperatures hovering right around 32 make wet, dense snow. Wet snow weighs several times more per inch than the fluffy kind, which makes it harder to shovel and harder on tree limbs. Waterloo already did a limb pickup after a storm two weeks ago. Lifting with the legs, small scoops and frequent breaks matter more than usual with this kind of snow, especially for older shovelers."""),
    ],
-   "sources": ["NWS point forecast for Waterloo, IL, read Dec 13, 2026, ~6 p.m. CST", "City of Waterloo news page (Nov 30 limb pickup notice)"]},
+   "sources": ["NWS point forecast for Waterloo, IL, read Dec 13, 2026, ~6 p.m. CST", "NWS St. Louis Winter Weather Advisory reissued 2:03 a.m. CST Dec 14, 2026 (via ABC17)", "FOX 2 St. Louis and First Alert 4 (KMOV), Dec 14, 2026 morning reports, via web search", "Spectrum News St. Louis, Dec 11, 2026; The Telegraph (Alton), Dec 13, 2026", "City of Waterloo news page (Nov 30 limb pickup notice)"]},
 
   {"id": "wx-north", "label": "Forecast",
    "headline": "McHenry County: gray Monday, then the coldest stretch so far",
