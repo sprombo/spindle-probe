@@ -14,6 +14,17 @@ KERNEL = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width=
 <text x="390" y="284" font-size="16" text-anchor="middle">Never the proof itself, however long or unreadable.</text>
 </svg>"""
 
+
+ORBIT = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="Georgia,serif">
+<rect width="760" height="380" fill="#fff"/>
+<circle cx="300" cy="200" r="60" fill="#ddd" stroke="#000" stroke-width="3"/><text x="300" y="206" font-size="16" text-anchor="middle">Earth</text>
+<circle cx="300" cy="200" r="160" fill="none" stroke="#000" stroke-width="3"/>
+<circle cx="300" cy="200" r="135" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="452" y="140" width="18" height="18" fill="#000"/><text x="480" y="140" font-size="15">target, higher orbit</text>
+<rect x="420" y="250" width="14" height="14" fill="#fff" stroke="#000" stroke-width="2"/><text x="450" y="285" font-size="15">chaser, lower orbit:</text><text x="450" y="304" font-size="15">shorter path, faster lap</text>
+<text x="560" y="40" font-size="15">To catch up: slow down,</text><text x="560" y="60" font-size="15">drop lower, lap faster,</text><text x="560" y="80" font-size="15">then burn forward to</text><text x="560" y="100" font-size="15">rise and meet it.</text>
+</svg>"""
+
 SECTION = {
  "name": "Shop Talk", "writer": "Gus Torquemada",
  "intro": "Two explainers tied to the news: how a computer can check a proof no human will ever read, and how a laptop's tilt sensor can hear you type.",
@@ -54,4 +65,19 @@ One commenter laid out the other trick: even without knowing which signature is 
     ("Should you worry?", """For most people, no. Reading the motion sensor requires software already running on your machine, and malware on your machine has easier ways to read your keystrokes. Side channels matter most where the attacker can't run code but can sense: a phone set beside a keyboard, a microphone on a video call, a laser bounced off a window. The engineering lesson is general and worth keeping: every physical system leaks information through its vibrations, its power draw, its timing and its heat. Security that ignores physics has a hole in it."""),
    ],
    "sources": ["keytremor project on GitHub, and Hacker News discussion, Dec 14, 2026", "arXiv paper 2609.21569, as linked by a Hacker News commenter (not read in full)", "Marquardt et al., '(sp)iPhone,' ACM CCS 2011, as cited by a commenter"]},
+  {"id": "rendezvous", "label": "Explainer · Space",
+   "headline": "How to catch a spacecraft: why you slow down to speed up",
+   "condensed": """Sixty-one years ago today, Gemini 6A met Gemini 7 in orbit (see This Day in History). It took NASA's best pilots and engineers months to learn how, because orbital rendezvous runs on physics that feels backwards.
+
+In orbit, **a lower orbit is a faster orbit**. The closer you are to Earth, the faster you must go to keep falling around it instead of into it, and the shorter the lap. So if your target is ahead of you, you don't fire your engine forward. You fire it **backward**, drop into a slightly lower orbit, and lap the target from below. Then you fire forward to climb back up and arrive alongside.
+
+Fire forward first, the instinctive move, and you rise into a higher, slower orbit and fall farther behind.""",
+   "art": [(ORBIT, "The basic rendezvous trick, greatly exaggerated. Drawn by the staff.")],
+   "full": [
+    ("The numbers behind the intuition", """For a circular orbit, the speed needed is the square root of Earth's gravitational parameter divided by the orbit's radius. Smaller radius, higher speed. The period, the time for one lap, grows with the radius to the power one and a half; that's Kepler's third law. Put together, a spacecraft a few miles below another goes a little faster on a slightly shorter track, and gains on it every lap.
+
+The trick is that changing your speed changes your orbit's shape, not just your pace. A forward burn doesn't make you go faster around the same circle; it raises the far side of your orbit, and on that higher arc you slow down. Gemini's astronauts trained for this with charts and onboard computers, and Buzz Aldrin, who wrote his MIT doctoral thesis on crewed orbital rendezvous, became the program's resident expert. Apollo's whole plan, a lunar module launching from the Moon to meet the command module in lunar orbit, rested on it."""),
+    ("Why it's still hard", """Modern spacecraft dock with the space station automatically, using radar, lidar and cameras, but the physics is the same and so are the dangers. A small error in timing means a large error a half-orbit later. Close in, thruster exhaust can push the target around. And the last few feet are flown slowly on purpose: at docking speeds of a few inches per second, a mistake is a bump, not a crash. The same idea runs through this whole paper today. Go slow where the consequences are big."""),
+   ],
+   "sources": ["NASA history of Project Gemini (public domain), general background", "Standard orbital mechanics (vis-viva equation, Kepler's third law)"]},
  ]}

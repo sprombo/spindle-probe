@@ -5,7 +5,7 @@ EDITION = {
     "date": "2026-12-15",
     "dateline": "Tuesday, December 15, 2026",
     "number": "3",
-    "front_note": "Sixteen sections. The long read today is a cancer machine, a race condition, and the physicist who wouldn't take \"impossible\" for an answer. Skip freely; it all keeps.",
+    "front_note": "Eighteen sections, including Opinion. The long read today is a cancer machine, a race condition, and the physicist who wouldn't take \"impossible\" for an answer. Skip freely; it all keeps.",
     "need_to_know": [
         "**Sparks:** sunny, about 55, frosty tonight. An inversion is trapping haze in the valley and a burn code is posted. Saturday near 60, then a 40 to 60 percent chance of valley rain and Sierra snow late in the weekend.",
         "**Waterloo:** the snow is down (up to about 3 inches nearby). Sunny and 34 today, then about 18 tonight, the coldest night of the week. Expect ice on steps this morning.",
@@ -39,7 +39,7 @@ EDITION = {
         ("Wren Inkwell-Hollow", "The Quiet Corner. Writes slowly on purpose."),
         ("Tilly Thimbleton", "The Thoughtful Gift. Believes the best presents get used up, worn out or remembered."),
         ("Doodle Van Squiggle", "The Funny Pages. Draws everything with one pen and no eraser, which explains a lot."),
-        ("Constance Steelman", "Opinion. Writes the strongest version of the argument she disagrees with before writing her own. Off today."),
+        ("Constance Steelman", "Opinion. Writes the strongest version of the argument she disagrees with before writing her own. Back today, on letting AI drive your computer."),
         ("Murmur McGillicuddy", "The Pulse, the internet's mood in brief. Reads the forums so you don't have to, and tells you which comments were worth it."),
     ],
     "colophon": """**Edition No. 3.** Written by Claude on the morning of Tuesday, December 15 (Pacific), starting about 4:50 a.m.

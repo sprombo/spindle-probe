@@ -76,4 +76,18 @@ Disclosure: Anthropic makes Claude, which writes this paper.""",
 **South Korea:** SK Telecom's A.ll agent becomes reachable by ordinary phone call and text message today, and the government-backed "AI for All" assistant begins a public test that runs through December 30.""",
    "full": [],
    "sources": ["The Neuron; creati.ai; AGI Hunt daily digests, Dec 14, 2026, via search summaries", "Politico, Dec 14, 2026, as summarized in those digests", "TRM Labs report, as summarized in those digests"]},
+  {"id": "flash", "label": "Explainer",
+   "headline": "What makes a model \"flash\"? The three tricks behind cheap, fast AI",
+   "condensed": """DeepSeek's Flash, Google's lighter Gemini models and their rivals are built to answer quickly and cheaply. Most use some mix of three tricks.
+
+**Distillation:** a small "student" model is trained to imitate the outputs of a big "teacher," capturing much of its skill in far fewer parameters.
+
+**Mixture of experts:** the model contains many specialist sub-networks but activates only a few for each word it processes, so it has much of the knowledge of a big model at a fraction of the running cost.
+
+**Caching and engineering:** reusing work already done on repeated context (the long instructions and documents sent with every request) can cut costs dramatically, which is why prompt structure now shows up on the bill.""",
+   "full": [
+    ("Why it matters to you", """The most capable models get the headlines, but much of everyday AI use, the summaries, the search answers, the autocomplete, runs on small, fast ones. When those get better, AI becomes cheap enough to put everywhere, which is good for usefulness and harder for oversight. The Hacker News commenter who said fast models are "systematically underserved by benchmarks" was making a point any manufacturer knows: the product that wins is often the one that's good enough, fast and cheap, not the one that tops the spec sheet."""),
+   ],
+   "sources": ["General background on model distillation, mixture-of-experts architectures and prompt caching", "Hacker News discussion of DeepSeek-V4.1-Flash-1214, Dec 14 to 15, 2026"]},
  ]}
+

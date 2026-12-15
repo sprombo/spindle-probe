@@ -45,4 +45,19 @@ Then put a battery-powered CO alarm in the room nearest the generator's location
     ("Checklist for this week", """1. Count your CO alarms. One per level, plus outside bedrooms, is the usual recommendation. 2. Read the date on the back of each. 3. Press the test button. 4. If you have gas appliances, has the furnace been inspected this year? 5. If a storm buries the house, clear snow from the furnace and water-heater vents outside, which on many newer furnaces are plastic pipes low on an outside wall."""),
    ],
    "sources": ["US Centers for Disease Control and Prevention, carbon monoxide poisoning prevention guidance (public domain), general background", "UL 2034, Standard for Single and Multiple Station Carbon Monoxide Alarms, alarm thresholds as widely published", "US Consumer Product Safety Commission, generator safety guidance (public domain), general background"]},
+  {"id": "ice", "label": "Explainer · Winter",
+   "headline": "Salt, sand or nothing: the physics of the icy front step",
+   "condensed": """For Waterloo this morning and McHenry County tomorrow: a quick guide to ice on steps and walks.
+
+**Salt melts; sand grips.** Rock salt (sodium chloride) lowers the temperature at which water freezes, so it turns ice into brine. It works well near freezing and slows down a lot as temperatures fall into the teens. **Sand** or grit doesn't melt anything, but it gives traction immediately at any temperature. On a very cold morning, sand is often the better tool.
+
+**Best practice:** shovel first, before the snow gets packed into ice. Apply salt before a freeze or right after shoveling, sparingly; a coffee mug of salt covers more than people think. Use sand or kitty litter for grip when it's too cold for salt to work. And for older walkers: ice cleats that slip over shoes prevent more falls than any amount of salt.""",
+   "full": [
+    ("Why salt melts ice", """Ice at the surface is constantly melting and refreezing at the molecular level, even below freezing; at equilibrium the two rates balance. Dissolved salt ions get in the way of water molecules rejoining the ice crystal, without slowing the melting side much. So the balance tips toward melting, and the freezing point of the brine drops. The more salt dissolved, the lower it goes, down to a limit: for sodium chloride, the coldest a salt-water mix can stay liquid is a little below zero Fahrenheit.
+
+In practice, salt needs some liquid water to get started, and as the temperature drops, it melts much less ice and much more slowly. That's why road crews switch to other chemicals, or mix salt with liquid brine, on bitter nights. Calcium chloride, sold for sidewalks, works at much colder temperatures and even releases heat as it dissolves, which is why it feels warm in a wet hand."""),
+    ("What salt costs", """Salt is hard on things. It speeds corrosion of steel, which is why cars in the Midwest rust from below. It can damage concrete, especially concrete less than about a year old, because brine soaks into the surface and makes freeze-thaw cycles more destructive. It's hard on lawns and plants along the walk, and it irritates dogs' paws. None of that means don't use it. It means use the least that works, sweep up what's left when the ice is gone, and keep sand handy for the coldest days."""),
+    ("The fall is the real danger", """For older adults, a fall on ice is one of the most serious everyday winter risks, far more likely than any dramatic emergency. The basics: wear shoes with real tread or cleats, walk like a penguin (short steps, feet flat, weight over your front foot), keep hands out of pockets for balance, and use the railing. And a porch light on a timer, so nobody steps out onto black ice in the dark."""),
+   ],
+   "sources": ["Basic physical chemistry of freezing-point depression (general background)", "General winter safety guidance from the CDC and National Safety Council (general background)"]},
  ]}

@@ -39,3 +39,14 @@ Rendezvous sounds simple and isn't. To catch a spacecraft ahead of you in the sa
    ],
    "sources": ["National Transportation Safety Board, Highway Accident Report on the Silver Bridge collapse (1970), as summarized in standard references", "NASA history of Project Gemini, Gemini 6A and 7 missions (public domain), as summarized in standard references", "National Archives, Bill of Rights history"]},
  ]}
+SECTION["stories"].append({"id": "venera7", "label": "History · Space",
+   "headline": "December 15, 1970: the first spacecraft to talk to us from the surface of another planet",
+   "condensed": """Fifty-six years ago today, the Soviet probe **Venera 7** landed on Venus, the first spacecraft to soft-land on another planet and send data back from its surface.
+
+It nearly didn't count. Its parachute appears to have failed partway down, it hit the ground harder than planned, and it probably tipped over. Its signal was so faint that controllers at first thought it had died on impact. Weeks later, reprocessing the recordings, they found it had kept transmitting from the surface for about 20 minutes: a temperature of roughly 475 degrees Celsius and a pressure around 90 times Earth's.""",
+   "full": [
+    ("Built like a submarine for a furnace", """By 1970 the Soviets had learned, by losing earlier probes, that Venus's atmosphere was far denser and hotter than anyone had guessed. Earlier Veneras were crushed on the way down. Venera 7's lander was built as a thick titanium sphere designed to survive enormous pressure, pre-chilled before entry so it could last a little longer in the heat, like a cooler packed with ice for a desert drive.
+
+Its instruments were simple: mainly temperature and pressure. That was enough. The numbers it sent back, a surface hot enough to melt lead under an atmosphere as heavy as the ocean a kilometer down, made Venus the textbook example of a runaway greenhouse effect. Every later Venus lander, and every model of how a planet's atmosphere can go wrong, starts from that faint 20-minute whisper."""),
+   ],
+   "sources": ["NASA Space Science Data Coordinated Archive, Venera 7 entry (public domain), as summarized in standard references"]})

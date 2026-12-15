@@ -1,7 +1,7 @@
 # The Deep Dive. Therac-25, 1985-1987.
 
-TURNTABLE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Georgia,serif">
-<rect width="760" height="420" fill="#fff"/>
+TURNTABLE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Georgia,serif">
+<rect width="760" height="440" fill="#fff"/>
 <rect x="30" y="40" width="200" height="60" fill="#eee" stroke="#000" stroke-width="3"/>
 <text x="130" y="77" font-size="19" text-anchor="middle">accelerator</text>
 <line x1="230" y1="70" x2="330" y2="70" stroke="#000" stroke-width="5"/>
@@ -18,7 +18,7 @@ TURNTABLE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" wid
 <rect x="400" y="215" width="40" height="30" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="4 3"/>
 <text x="560" y="230" font-size="16">Field-light position:</text><text x="560" y="250" font-size="16">a mirror and lamp,</text><text x="560" y="270" font-size="16">no beam intended</text>
 <line x1="555" y1="240" x2="442" y2="230" stroke="#000" stroke-width="1.5"/>
-<rect x="60" y="320" width="640" height="80" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="60" y="318" width="640" height="94" fill="#fff" stroke="#000" stroke-width="2"/>
 <text x="380" y="348" font-size="17" text-anchor="middle">X-ray mode runs the beam at roughly 100 times electron-mode current,</text>
 <text x="380" y="372" font-size="17" text-anchor="middle">because the target absorbs most of it. With the target out of the way,</text>
 <text x="380" y="394" font-size="17" text-anchor="middle">that current goes straight into the patient.</text>
@@ -123,3 +123,21 @@ The lesson engineers took is called defense in depth: the software can be smart,
    "sources": ["Nancy G. Leveson and Clark S. Turner, 'An Investigation of the Therac-25 Accidents,' IEEE Computer, July 1993 (the account this story follows; details are as remembered by the staff from that paper and should be checked against it)", "Nancy Leveson, Safeware: System Safety and Computers, Addison-Wesley, 1995, Appendix A"]},
  ]}
 SECTION["stories"][0]["art"].append((RACE, "The Malfunction 54 race condition, simplified. A fast edit landed while the setup task was busy and was only partly applied. Drawn by the staff."))
+SECTION["stories"].append({"id": "therac-after", "label": "Explainer · What changed",
+   "headline": "After the Therac: how software that can hurt you is built now",
+   "condensed": """The Therac-25 accidents helped turn software safety from an afterthought into an engineering discipline. Three changes stand out.
+
+**Process standards.** Medical device software is now built under standards such as **IEC 62304**, which classifies software by how much harm it could cause and requires more rigorous development, documentation, testing and risk analysis for the dangerous classes.
+
+**Hazard analysis that includes software.** Methods that ask "what could the software do wrong, and what then?" are now routine, instead of treating code as perfectly reliable.
+
+**Independent physical safeguards.** For the worst hazards, designers add protection that doesn't depend on the main software at all: hardware interlocks, independent monitoring circuits, physical limits.""",
+   "full": [
+    ("Why process isn't enough on its own", """Standards like IEC 62304 don't guarantee good software; they guarantee that you've written down what you intended, checked it against requirements, and traced every hazard to a control. That's a lot. It would have caught several of the Therac's failings: the cryptic error messages, the missing documentation, the lack of independent testing.
+
+But the deepest Therac lesson is about something process can miss: hidden assumptions. The old software seemed proven because it had run for years, but it had run on top of hardware that silently absorbed its errors. When the hardware changed, the software's history meant nothing. Every time a system is reused in a new setting, someone has to ask what was protecting it in the old one."""),
+    ("Nancy Leveson's next idea", """Leveson, now at MIT, went on to argue that accidents in complex systems are rarely simple chains of individual failures, the classic "root cause" picture. Instead, they emerge from unsafe interactions among parts that each work as designed, and from control structures (including people and organizations) that fail to enforce safety limits. Her approach, called STAMP, treats safety as a control problem: who and what is supposed to keep the system within safe bounds, and how could each controller get the wrong picture? In the Therac case, the controllers who got the wrong picture included the software, the operators who were taught that errors were routine, and a company that kept telling hospitals overdoses were impossible.
+
+That framing is increasingly used for exactly the kinds of systems in this morning's AI stories: autonomous vehicles, aircraft automation, and now AI agents. It asks the right question. Not "will the software fail?" It will. The question is: when it does, what catches it?"""),
+   ],
+   "sources": ["IEC 62304, Medical device software: software life cycle processes (general description)", "Nancy Leveson, Engineering a Safer World, MIT Press, 2011"]})
