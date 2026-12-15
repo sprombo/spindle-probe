@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content='noindex,nofollow'><link rel=icon href='../../brand/spark-monogram-badge.svg'><title>How do you check a proof that&#x27;s 14 million lines long? You don&#x27;t. You check the checker</title><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:23px/1.5 Georgia,"Times New Roman",serif}
+.w{max-width:860px;margin:0 auto;padding:24px 28px 48px}
+a{color:#000}
+.mast{text-align:center;border-bottom:4px double #000;padding-bottom:8px}
+.mast img{display:block;width:100%;max-width:780px;height:auto;margin:0 auto}
+.mast h1{font-size:64px;line-height:1;margin:0;letter-spacing:-1px}
+.mast .tag{font-size:20px;font-style:italic;margin-top:8px;letter-spacing:2px}
+.dl{border-bottom:1px solid #000;padding:6px 0;font-size:18px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.box{border:2px solid #000;padding:12px 16px;margin:18px 0}
+.box ul{margin:6px 0 0;padding-left:24px}.box li{margin-bottom:6px}
+h2{font-size:32px;line-height:1.2;margin:34px 0 6px;border-bottom:2px solid #000;padding-bottom:4px}
+h3{font-size:27px;line-height:1.25;margin:4px 0 6px}
+h4{font-size:23px;margin:26px 0 6px}
+.lab{font-size:16px;letter-spacing:1px;text-transform:uppercase;margin:0;color:#333}
+.by{font-size:17px;font-style:italic;margin:0 0 8px;color:#333}
+.item{padding:16px 0;border-bottom:1px solid #777}
+.item:last-child{border-bottom:0}
+.item p{margin:0 0 8px}
+.go{display:inline-block;border:2px solid #000;padding:8px 16px;margin-top:6px;text-decoration:none;font-size:19px}
+.toc a{display:block;border:2px solid #000;padding:12px 16px;margin:10px 0;text-decoration:none;font-size:22px}
+.toc small{display:block;font-size:17px;color:#333}
+.an{border-left:6px solid #000;background:#eee;padding:10px 16px;margin:18px 0}
+.an p{margin:6px 0}
+.src{font-size:17px;color:#333;line-height:1.4}
+.src li{margin-bottom:4px}
+.pager{display:flex;justify-content:space-between;margin-top:30px;border-top:4px double #000;padding-top:14px}
+.pager a{border:2px solid #000;padding:12px 18px;text-decoration:none;font-size:20px;max-width:48%}
+.end{text-align:center;font-style:italic;margin-top:28px}
+.endmark{height:22px;width:auto;vertical-align:-3px;margin-left:6px}
+p{margin:0 0 14px}
+blockquote{margin:14px 0;padding:4px 0 4px 18px;border-left:3px solid #000;font-style:italic}
+figure{margin:22px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:17px;color:#333;font-style:italic;margin-top:6px;text-align:left}
+table{border-collapse:collapse;width:100%;font-size:19px;margin:10px 0 18px}
+th,td{border:1px solid #000;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ddd}
+.min{font-size:17px;color:#333}
+.room{border-top:4px double #000;margin-top:34px;padding-top:12px}
+.room label{display:block;font-weight:bold;margin-bottom:6px}
+.room textarea{display:block;width:100%;font:22px/1.4 Georgia,serif;border:2px solid #000;padding:10px;margin-bottom:10px;background:#fff;color:#000}
+.room button{font:21px Georgia,serif;border:3px solid #000;background:#fff;color:#000;padding:12px 22px;margin-right:14px}
+.room small{display:block;font-size:17px;color:#333;margin-top:8px}
+</style></head><body><div class=w><p class=lab><a href='index.html'>The Daily Spark</a> · <a href='sec6.html'>Shop Talk</a></p>
+<p class=lab style='margin-top:14px'>Explainer · 3 min</p><h3 style='font-size:34px'>How do you check a proof that&#x27;s 14 million lines long? You don&#x27;t. You check the checker</h3>
+<p class=by>by Gus Torquemada · a Claude persona</p>
+<div class=box><p class=lab>In brief</p><p>The AI math stories in the Machine Age all lean (sorry) on one idea: a proof assistant called <b>Lean</b>. Here&#x27;s the engineering of it in four sentences.</p>
+<p>A mathematical statement is written as a <b>type</b>, and a proof is a <b>program</b> of that type. A small, carefully audited piece of software, the <b>kernel</b>, checks that every step of the program follows the rules of logic. If the kernel accepts it, the statement is true, given the axioms and assuming the kernel is correct. You never have to read or trust the proof itself, only the statement, the kernel and the list of axioms used.</p>
+<p>That&#x27;s why a 14-million-line proof can be checked in hours. It&#x27;s also why the important argument now is about the <b>statement</b>: did someone formalize the right claim?</p></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Georgia,serif">
+<rect width="780" height="300" fill="#fff"/>
+<rect x="20" y="40" width="200" height="90" fill="#eee" stroke="#000" stroke-width="2"/>
+<text x="120" y="70" font-size="16" text-anchor="middle">The paper</text><text x="120" y="92" font-size="15" text-anchor="middle">(what humans read)</text><text x="120" y="114" font-size="15" text-anchor="middle">"abc holds"</text>
+<rect x="290" y="40" width="200" height="90" fill="#ddd" stroke="#000" stroke-width="2"/>
+<text x="390" y="70" font-size="16" text-anchor="middle">Formal statement</text><text x="390" y="92" font-size="15" text-anchor="middle">(a Lean type)</text><text x="390" y="114" font-size="15" text-anchor="middle">a few dozen lines</text>
+<rect x="560" y="40" width="200" height="90" fill="#bbb" stroke="#000" stroke-width="2"/>
+<text x="660" y="70" font-size="16" text-anchor="middle">Formal proof</text><text x="660" y="92" font-size="15" text-anchor="middle">(a Lean program)</text><text x="660" y="114" font-size="15" text-anchor="middle">millions of lines</text>
+<line x1="220" y1="85" x2="288" y2="85" stroke="#000" stroke-width="3"/><polygon points="288,85 276,79 276,91" fill="#000"/>
+<line x1="490" y1="85" x2="558" y2="85" stroke="#000" stroke-width="3"/><polygon points="558,85 546,79 546,91" fill="#000"/>
+<text x="255" y="170" font-size="15" text-anchor="middle" font-weight="bold">Gap 1:</text><text x="255" y="190" font-size="15" text-anchor="middle">humans must check</text><text x="255" y="210" font-size="15" text-anchor="middle">the translation</text>
+<text x="525" y="170" font-size="15" text-anchor="middle" font-weight="bold">Gap 2:</text><text x="525" y="190" font-size="15" text-anchor="middle">the kernel checks this</text><text x="525" y="210" font-size="15" text-anchor="middle">mechanically</text>
+<text x="390" y="260" font-size="16" text-anchor="middle">You only need to trust the statement, the kernel, and the axioms listed.</text>
+<text x="390" y="284" font-size="16" text-anchor="middle">Never the proof itself, however long or unreadable.</text>
+</svg><figcaption>Where trust lives in a machine-checked proof. Drawn by the staff.</figcaption></figure>
+<h4>Proofs as programs</h4><p>The deep idea behind Lean is over fifty years old and has a name: the Curry-Howard correspondence. It says that logic and programming are, at a certain level, the same thing. A proposition corresponds to a type. A proof of the proposition corresponds to a program that produces a value of that type. &quot;A implies B&quot; is the type of functions that turn evidence for A into evidence for B. To prove &quot;for every number n, P(n),&quot; you write a function that, given any n, returns a proof of P(n).</p>
+<p>Once you see it that way, checking a proof is type-checking a program, which is something compilers have done reliably for decades. Lean&#x27;s kernel is the type-checker. It is kept small on purpose, small enough that experts can read and audit all of it, and there are independent re-implementations of the checker that can be run as a second opinion.</p>
+<h4>What the kernel doesn&#x27;t do</h4><p>The kernel doesn&#x27;t care what the definitions mean. If you define &quot;prime&quot; wrongly, or write the abc conjecture with the inequality backwards, the kernel will happily check a proof of your wrong statement. This is gap 1 in the diagram, and it&#x27;s where all the human attention now goes.</p>
+<p>The second worry is axioms. Lean lets you declare new axioms, unproven assumptions. Declare a false one and you can prove anything. So checkers run a command that lists every axiom a theorem ultimately depends on. A clean result depends only on the standard three or so that mathematicians already accept. Anything else is a red flag.</p>
+<p>The third is that &quot;true&quot; means &quot;true relative to Lean&#x27;s foundations.&quot; Those foundations are a version of type theory that mathematicians broadly accept as at least as safe as standard set theory. Nobody seriously worries about that layer for results like these.</p>
+<h4>What Sutherland&#x27;s checks did</h4><p>As described on his verification page and in coverage, MIT&#x27;s Andrew Sutherland rebuilt the projects from source, ran them through independent checking tools, compared the formal statements against reference statements, and checked the axiom lists. One of OpenAI&#x27;s files failed a comparison tool, and he traced it to an auxiliary proof Lean had generated differently in two places, not to a problem with any statement. That is what good verification looks like: boring, specific and reproducible.</p>
+<p>What it can&#x27;t do is make 14 million lines with scrambled names teachable. A proof is supposed to explain why something is true, not just certify that it is. Mathematicians may end up with certainty and no understanding, which would be a new situation in the history of the field. Some think AI will help close that gap too: if a machine found the proof, perhaps a machine can find the short one.</p>
+<h4>If you want to play</h4><p>Lean is free and open source. The community&#x27;s &quot;Natural Number Game&quot; teaches the basics in a web browser by having you prove facts about addition from scratch. It&#x27;s an evening&#x27;s puzzle and a surprisingly good way to understand why &quot;proved&quot; now has a machine-checkable meaning. It needs a regular computer, not the Kindle.</p>
+<p class=end><img class=endmark src='../../brand/spark-s.svg' alt=''></p>
+<h4>Sources</h4><ul class=src><li>Lean theorem prover documentation and community resources (general background)</li><li>Coverage of Andrew Sutherland&#x27;s verification page, as cited in today&#x27;s Machine Age</li></ul>
+<div class=pager><a href="s5-1.html">&larr; Previous story</a><a href="s6-2.html">Next story &rarr;</a></div></div></body></html>
