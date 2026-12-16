@@ -14,10 +14,10 @@ def hanger_diagram():
         g.append('<text x="%d" y="58" font-size="14" fill="#fff">ceiling truss</text>' % (x0 + 8))
         # 4th floor box beam
         g.append('<rect x="%d" y="165" width="240" height="26" fill="#ddd" stroke="#000" stroke-width="2"/>' % (x0 + 50))
-        g.append('<text x="%d" y="183" font-size="15" text-anchor="middle">4th-floor walkway beam</text>' % (x0 + 170))
+        g.append('<text x="%d" y="183" font-size="15">4th floor</text>' % (x0 + 58))
         # 2nd floor box beam
         g.append('<rect x="%d" y="330" width="240" height="26" fill="#ddd" stroke="#000" stroke-width="2"/>' % (x0 + 50))
-        g.append('<text x="%d" y="348" font-size="15" text-anchor="middle">2nd-floor walkway beam</text>' % (x0 + 170))
+        g.append('<text x="%d" y="348" font-size="15">2nd floor</text>' % (x0 + 58))
         rx = x0 + 170
         if not split:
             g.append('<line x1="%d" y1="61" x2="%d" y2="372" stroke="#000" stroke-width="5"/>' % (rx, rx))
@@ -33,8 +33,8 @@ def hanger_diagram():
             g.append('<rect x="%d" y="191" width="22" height="9" fill="#000"/>' % (rx - 51))
             g.append('<rect x="%d" y="153" width="22" height="9" fill="#000"/>' % (rx + 29))
             g.append('<rect x="%d" y="356" width="22" height="9" fill="#000"/>' % (rx + 29))
-            g.append('<text x="%d" y="225" font-size="15">nut here now holds</text>' % (x0 + 20))
-            g.append('<text x="%d" y="243" font-size="15" font-weight="bold">P + P = 2P</text>' % (x0 + 20))
+            g.append('<text x="%d" y="262" font-size="15">nut under the upper rod</text>' % (x0 + 20))
+            g.append('<text x="%d" y="280" font-size="15" font-weight="bold">now holds P + P = 2P</text>' % (x0 + 20))
             g.append('<text x="%d" y="110" font-size="15">upper rod</text>' % (rx - 34))
             g.append('<text x="%d" y="285" font-size="15">lower rod hangs</text>' % (rx + 50))
             g.append('<text x="%d" y="303" font-size="15">from the beam</text>' % (rx + 50))
