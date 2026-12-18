@@ -1,0 +1,25 @@
+# Philosophy, Fri Dec 18, 2026: Boethius and the wheel of Fortune.
+
+SECTION = {
+ "name": "Philosophy", "writer": "Professor Dusty Footnote",
+ "intro": "A man in a prison cell, waiting to be executed, writes the most-read book of the Middle Ages. It is not bitter. It is about what can't be taken.",
+ "stories": [
+  {"id": "boethius", "label": "Essay · Opinion and interpretation",
+   "headline": "Boethius in his cell: what the wheel of Fortune can and can't take from you",
+   "condensed": """Around the year 524, **Anicius Manlius Severinus Boethius** was about as successful as a man could be in the late Roman world. He was a senator from an old family, the translator who was bringing Aristotle into Latin, the author of the textbooks on arithmetic and music that Europe would use for centuries, and chief of the civil service under **Theodoric**, the Ostrogothic king of Italy. His two sons had been consuls in the same year. Then he was accused of treason, on evidence he called forged, imprisoned near Pavia, and executed.
+
+In prison he wrote **The Consolation of Philosophy**. In it, a woman appears at his bedside: **Lady Philosophy**, tall, her robe torn by people who had each ripped off a piece and thought they owned the whole. She finds him weeping and writing self-pitying poems, chases off the Muses who are helping him wallow, and starts a conversation.
+
+Her first argument is about **Fortune**. Fortune, she says, has a wheel, and her whole nature is to turn it. You rode it up; you can't complain when it comes down. "Would you try to stay the force of the turning wheel?" Fortune's gifts (money, office, reputation, even other people's regard) were never yours. They were on loan, and the loan has been called.""",
+   "full": [
+    ("The harder argument", """That much is the stoic's standard consolation, and Boethius knew Seneca. What makes the book last is that Lady Philosophy doesn't stop there. She asks him what he was actually after in all that success. Wealth, power, fame, pleasure: each, she argues, is a partial copy of something whole, a kind of self-sufficient good that people chase through these copies because they can sense it but can't name it. Money promises security and brings the need to guard it. Office promises respect and puts you at the mercy of whoever gives it. Fame lasts a little longer than a life and covers a small part of the earth.
+
+None of this is said to a comfortable man. It's said to someone who lost all of it and is about to lose his life. That's the test that makes the book honest: these are the arguments that held up for the one person who needed them most."""),
+    ("Why it's worth reading in a week like this one", """The wheel is the oldest image for something we now call by colder names: volatility, disruption, the market. A large share of the news in this paper is about wheels turning, careers, companies, whole professions spun up or down by forces no one inside them controls. The engineer whose skills a machine just learned; the mathematician watching a model publish proofs of problems she'd hoped to spend her life on; the bridge designer whose theory failed in public.
+
+Boethius's answer isn't "it'll be fine." It's narrower and sturdier: decide which of your goods are Fortune's and which are yours. Your attention, your character, the quality of how you treat people, the work done well for its own sake: those aren't on the wheel. Everything else is, and was all along. Knowing which is which doesn't stop the wheel. It changes what you're riding it with."""),
+    ("A reading note", """The Consolation alternates prose and verse, and it's short, a few hours' reading. It was translated into Old English by King Alfred, into Middle English by Chaucer, and into Elizabethan English by Queen Elizabeth I herself, which tells you how much the people with the most to lose valued it. Any modern translation will do; the public-domain ones are fine."""),
+    ('The strongest objection, and his answer', "The obvious objection is that this is a consolation for the defeated, a way of calling the grapes sour. A man who's lost everything decides that everything he lost was worthless. How convenient.\n\nBoethius saw it coming. Lady Philosophy doesn't say Fortune's gifts are worthless; she says they're not **yours**, and that confusing the two is what made losing them unbearable. You can enjoy a borrowed thing. What you can't do is build your life's foundation on it and then be surprised when it's taken back. The test of the argument isn't whether it comforts a loser. It's whether it changes how a winner holds what he has. Read that way, the book is less about prison than about the years before it, and it's addressed to anyone who is, at this moment, riding the wheel up."),
+   ],
+   "sources": ["Boethius, 'The Consolation of Philosophy' (c. 524), Books I-III", "Henry Chadwick, 'Boethius: The Consolations of Music, Logic, Theology, and Philosophy' (Oxford, 1981)", "Stanford Encyclopedia of Philosophy, 'Anicius Manlius Severinus Boethius'"]},
+ ]}

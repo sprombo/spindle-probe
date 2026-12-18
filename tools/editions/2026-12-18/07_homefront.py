@@ -15,7 +15,9 @@ SECTION = {
 - **Neighbors:** if someone nearby is elderly or depends on powered medical equipment, check on them Sunday.
 
 Report downed lines to NV Energy, and stay at least the length of a bus away from them.""",
-   "full": [],
+   "full": [
+    ("Why Sunday's timing matters for outages", "The wind is forecast to peak during the day Sunday, with rain arriving late afternoon. Utilities generally can't send bucket trucks up in the strongest gusts, so repairs often wait until the wind drops, which this time is forecast for the early hours of Monday, just as temperatures fall below freezing. If you lose power Sunday afternoon, plan on the possibility of a cold night without it. That's the reason to charge things Saturday and know where the extra blankets are: not because an outage is certain, but because the timing is unkind if it happens."),
+   ],
    "sources": ["NWS Reno High Wind Warning, Dec 18, 2026, via search summaries"]},
 
   {"id": "hf-datacenters", "label": "Reported · This Is Reno investigation, Dec 2026",

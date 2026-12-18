@@ -73,4 +73,19 @@ The flip side, which the Watchtower tracks, is that open weights can't be recall
 It's a clever answer to a real problem. Benchmarks keep leaking into training data, and as another Hacker News thread argued Thursday ("Lies, Damned Lies, and AI Benchmarks"), a test score you can't trust is worse than none. A model sealed in 1999 is a clean control group.""",
    "full": [],
    "sources": ["Hacker News, 'Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999,' and 'Lies, Damned Lies, and AI Benchmarks,' Dec 18, 2026, via the HN API"]},
+  {"id": "benchmarks", "label": "Forum talk and analysis · Hacker News",
+   "headline": "Why every AI leaderboard deserves a raised eyebrow, explained by the people who build them",
+   "condensed": """A post titled **"Lies, Damned Lies, and AI Benchmarks"** drew about **160 points** on Hacker News. Its takeaway, as one commenter summarized: "You should never rely on a single third-party benchmark score for decision making."
+
+The comments were a useful catalog of how benchmarks go wrong. One developer described a bug in their own test harness in which **skipped tests were counted as passed**, so a run looked green while nothing was actually being tested; their fix was to fail any run with more skips than expected, and to "test the tests" by deliberately breaking code to see if the suite noticed. Another invoked the streetlight effect, the old joke about the drunk who searches for his wallet under the lamp because that's where the light is: benchmarks measure what's easy to measure. A third, who runs a small independent leaderboard, said people attack it because its results don't match the big ones, and admitted, "Are my results 'correct'? Hard to tell."
+
+**Why it matters today:** half the AI stories in this section rest on numbers somebody measured. Mistral's ranking is from one benchmarking firm; OpenAI's proofs passed machine checks of statements someone translated. The habit worth having is the one in the comments: ask what the test actually measured, who ran it, and what a failure would have looked like.""",
+   "full": [
+    ("Three questions to ask of any AI score", """**Contamination:** could the test questions, or close copies, have been in the model's training data? If the test is public and old, assume some leakage. That's why private and freshly written tests, and sealed-off models like Relic-Y2K, matter.
+
+**Harness:** how was the model prompted, how many tries did it get, and how were answers graded? Two labs can report different scores for the same model on the same test because they ran it differently.
+
+**Relevance:** does the task resemble anything you'd use it for? A model that tops a contest-math leaderboard may still stumble on a messy spreadsheet. The forum's most experienced voices said the same thing in different words: the frontier models are "jagged," strong in some places and weak in others, and you find the shape of that jaggedness by using them."""),
+   ],
+   "sources": ["Hacker News, 'Lies, Damned Lies, and AI Benchmarks' (hamel.dev), Dec 18, 2026, via the HN API"]},
  ]}
