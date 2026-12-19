@@ -38,6 +38,10 @@ That cleanup matters more than it sounds. A burned house is a pile of things tha
 - **Tree down on a city street in Sparks:** City of Sparks public works; on a county road, Washoe County roads.
 - **Emergency:** 911. Not for outages.
 - **Road conditions:** Nevada 511 for I-580, US 395 and I-80, especially high-profile vehicle restrictions.""",
-   "full": [],
+   "full": [
+    ("If you have to drive in it", """Sideways wind force on a vehicle grows with the square of the wind speed and with the size of its flat side. A 65-mph gust pushes about 1.7 times as hard as a 50-mph gust (the staff's arithmetic: 65 squared over 50 squared), and a box truck, van, camper or empty trailer catches far more of it than a sedan. That's why NDOT restricts high-profile vehicles on I-580 through Washoe Valley on days like this.
+
+If you must drive Sunday: slow down, because the steering correction you need grows with speed. Keep both hands on the wheel. Expect the hardest hits where the shelter suddenly ends, coming out of a road cut, onto an overpass or past the end of a building or a truck you're passing. Leave extra room around trucks and trailers, which can be shoved a lane over. And watch the road ahead for debris: Sunday's most likely obstacle is somebody's trampoline."""),
+   ],
    "sources": ["General public-safety guidance (OSHA and utility guidance on downed lines)"]},
  ]}

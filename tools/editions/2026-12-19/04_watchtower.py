@@ -35,7 +35,9 @@ There's a real answer to the objection, and a real residue. The answer: the risk
 - Earlier this month, **Microsoft's Brad Smith** asked Congress to pass a bipartisan law in the first half of 2027, including **mandatory government testing** of the most advanced models.
 
 **Why it matters:** two weeks ago, leaders of the top labs told Axios plainly they don't trust themselves to control what they're building without rules. The bills are what rules would look like.""",
-   "full": [],
+   "full": [
+    ("What a 72-hour halt would actually do", """A pause power sounds dramatic, but think about it like a stop-work order on a construction site. Training a frontier model runs for weeks or months on tens of thousands of chips. A 72-hour halt wouldn't end a project; it would let an examiner who sees something alarming, say a model showing dangerous capabilities partway through training, stop the run long enough for a proper look and an appeal. The hard questions are the ones an engineer would ask of any interlock: what trips it, who can reset it, and how you stop it being tripped so often that people learn to route around it. The bill text, which I couldn't read, is where those answers will be."""),
+   ],
    "sources": ["PPC Land on the Kelly bills and Microsoft's proposal, Dec 8-16, 2026, via search summaries (secondary)", "Govly listing for the AI Safety Commission Act, Dec 15, via search summary", "Axios, 'Support mounts for SAFE AI Act,' Dec 11; Axios, Dec 2, via search summaries"]},
 
   {"id": "supplychain", "label": "Reported · Redis disclosure via Hacker News discussion",
@@ -45,6 +47,14 @@ There's a real answer to the objection, and a real residue. The answer: the risk
 Why it's on this page: AI agents increasingly write code, open pull requests and run build pipelines. The top comment was "It's always the secrets in CI/CD," and the risk compounds when software, not people, holds those secrets. Keeping signing keys out of automated pipelines, and requiring a second human factor to use them, is the boring defense that works for both.""",
    "full": [],
    "sources": ["Knoxcall security blog, 'Redis confirms GitHub breach,' via Hacker News; HN discussion via the HN API, Dec 19, 2026 (forum talk; I couldn't read Redis's own statement)"]},
+
+  {"id": "unreadable", "label": "Reported · Science's Breakthrough of the Year coverage, via search summaries",
+   "headline": "Science's warning about AI math is really a warning about oversight",
+   "condensed": """When __Science__ named AI's transformation of mathematics its Breakthrough of the Year on Thursday, its editors attached a caution: many of the year's AI-generated proofs **arrived without peer review, required vast computing resources, and are often nearly unreadable.** It's unclear, they wrote, how many results will hold up.
+
+**Why that belongs on a risk page:** mathematics is the easiest field in which to check an AI's work. A proof is right or wrong, and computer proof checkers can confirm the logic. If, even there, humans are struggling to understand what the machines produce, the problem will be worse in fields with no proof checker: biology, chemistry, security, code. Researchers call this **scalable oversight**: how people can supervise systems that may soon do work they can't follow. Formal proofs are one answer (see Shop Talk on Rattle). The broader answer, for most of what AI does, doesn't exist yet.""",
+   "full": [],
+   "sources": ["Science, 'Breakthrough of the Year 2026: AI transforms math,' Dec 17, 2026, via search summaries (intellicurious.com, MLQ.ai)"]},
 
   {"id": "worried", "label": "Commentary · Prudence Overwatch",
    "headline": "How worried should you be? A little less about runaway labs this week, a little more about trust",

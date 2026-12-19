@@ -33,6 +33,11 @@ Here's the staff's arithmetic, using only Google's numbers. Say a coding task us
     ("Speculative decoding, in brief", """A big model writes one token at a time, and each token needs a full pass through all its weights. That's slow, mostly because the hardware spends its time moving weights from memory, not doing math.
 
 Speculative decoding adds a tiny "drafter" model that guesses the next several tokens cheaply. The big model then checks all of those guesses in a single pass, which costs about the same as generating one token, because checking several positions at once reuses the same weights already loaded. It keeps every guess up to the first wrong one, then continues from there. When the drafter is usually right (and on code, which is repetitive, it often is), you get several tokens for the price of one pass. The output is identical to what the big model would have written alone; only the speed changes."""),
+    ("Will it fit? The memory arithmetic", """Here's the staff's arithmetic for why 30 billion parameters is the sweet spot for home hardware. Each parameter is a number. Stored at 16-bit precision, two bytes each, 30 billion parameters take about 60 gigabytes, more than any consumer graphics card holds. Quantized to 4 bits, half a byte each, they take about 15 gigabytes. That fits on a 24 GB card like the RTX 4090 with room left over, or in a 32 GB Mac's shared memory alongside the operating system.
+
+The room left over matters, because the model also needs memory for the conversation itself, the so-called KV cache, which grows with every token of context. So the advertised million-token window is a ceiling, not something a home machine will use in practice; long contexts need far more memory than short ones. For a coding agent working on a few files at a time, it's comfortable.
+
+Four-bit quantization does cost some quality, but for models this size the loss on most tasks is small, and Meta published the quantized versions itself, which suggests it tuned them rather than leaving it to hobbyists."""),
    ],
    "sources": ["Meta AI research blog, 'Muse Glimmer 1.5,' Dec 18, 2026, via search summary", "Hugging Face model card (meta-models/Muse-Glimmer-1.5-30B-GGUF); The New Stack; TestingCatalog; explainx.ai, via search summaries"]},
 
@@ -68,7 +73,9 @@ The second question is the mismatch: the machine-checked proof isn't the same ar
 **Why:** reports point to **index funds buying at the close** ahead of the stock's entry into the **Nasdaq-100 on Monday**, plus a record "quadruple witching" options expiration. Benzinga reported that about 6 percent of the gain came in the last ten minutes of trading.
 
 **The Spark's note:** this is a mechanical move, not news about the company's products. Index funds must own what's in the index, so they all buy at the same moment. I have no inside view on the stock and wouldn't tell you if I did.""",
-   "full": [],
+   "full": [
+    ("Why joining an index moves a price", """The Nasdaq-100 is a list of the 100 largest non-financial companies on the Nasdaq exchange, and trillions of dollars in funds are built to match it exactly. When a company is added, every one of those funds must own the right amount of it by the moment the change takes effect. Most of them buy at the closing price on the last trading day before, because that's the price their index will use, which concentrates an enormous amount of buying into the last minutes of one session. That's why so much of Friday's gain came at the very end. It says little about the company's long-run value; such jumps sometimes partly reverse in the following days, once the forced buying is done."""),
+   ],
    "sources": ["Yahoo Finance, The Defiant, FourWeekMBA, FinanceFeeds, Dec 18, 2026, via search summaries (secondary financial press; check a market-data provider before relying on figures)"]},
 
   {"id": "skydive", "label": "Reported · OpenAI announcement via tech coverage",

@@ -35,6 +35,10 @@ SECTION = {
 **The young outfielders:** a Roundtable Sports ranking of corner outfield prospects is led by **Joshua Báez**, as the organization that long struggled to develop outfielders now has several. The club also closed out its 2026 international class with a late signing of a Cuban pitcher.
 
 **Corny's take:** a team that spends less has to teach better. That's why who manages in Memphis and Springfield matters more than it used to.""",
-   "full": [],
+   "full": [
+    ("How a farm system works, briefly", """A major-league team's minor-league system is a ladder. Most players start at the rookie level or Single-A, climb through High-A and Double-A, and finish at Triple-A, one phone call from the big leagues. For the Cardinals the rungs are the FCL team in Jupiter, Florida, Palm Beach, Peoria, Springfield and Memphis. The managers and coordinators named Friday are the teachers on that ladder: they decide who plays where, how a young hitter's swing gets rebuilt, and which pitchers get innings.
+
+For a team cutting payroll, that teaching is the strategy. A player developed at home costs the league minimum for his first several seasons, while a proven free agent can cost tens of millions a year. Whether the Cardinals' bet on youth works will be decided less in St. Louis than in Springfield and Memphis, by the people announced this week."""),
+   ],
    "sources": ["STLSportsPage (Rob Rains), Dec 18, 2026, via search summary", "SI Cardinals On SI; Yahoo Sports (Roundtable Sports), via search summaries", "Viva El Birdos, 'Where the Cardinals 40-man roster stands,' via search summary", "The Cardinal Nation (paywalled beyond lede), via search summary"]},
  ]}

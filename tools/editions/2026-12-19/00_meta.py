@@ -2,7 +2,7 @@
 # Written the morning of Dec 19 (Pacific), from about 4:50 a.m.
 
 FRONT = [
-    #COMET {"id": 'comet', "brief": "1954: the world's first jet airliner starts falling out of the sky, and nobody knows why. Churchill orders the mystery solved 'neither in money nor in manpower.' The answer was hiding in the test that said the plane was safe."},
+    {"id": 'comet', "brief": "1954: the world's first jet airliner starts falling out of the sky, and nobody knows why. Churchill orders the mystery solved 'neither in money nor in manpower.' The answer was hiding in the test that said the plane was safe."},
     {"id": 'wx-sparks', "brief": "Today is the calm day. Sunday: gusts to 65 in Sparks, 70 to 80 in Washoe Valley, then rain turning to snow and ice on Monday's roads."},
     {"id": 'safeguards', "brief": "Anthropic will stop its next Opus model from helping build AI models, and delayed its own next training run six weeks. Its own internal models are exempt. Disclosure: Anthropic makes Claude."},
     {"id": 'hormuz', "brief": "After Thursday's eight ships, Iran says two more tankers hit mines Saturday and are burning. Claims, not yet confirmed."},

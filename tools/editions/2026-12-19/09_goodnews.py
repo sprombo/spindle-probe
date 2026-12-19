@@ -25,7 +25,11 @@ SECTION = {
 **Why it matters:** RAS genes are mutated in about a quarter of all human cancers and in the large majority of pancreatic cancers. For forty years the RAS protein was called "undruggable" because it's small and smooth, with no obvious pocket for a drug to grab. The first drugs to crack it, in 2021, hit only one specific mutation. Newer drugs that bind RAS in its active state reach many more patients. Metastatic pancreatic cancer is one of the deadliest diagnoses there is, so doubling survival is a big deal, even though it's not a cure.
 
 **Also on Science's list:** a drug that, added to other treatments, **"functionally cured" nearly 20 percent of hepatitis B patients** who took it. Hepatitis B chronically infects hundreds of millions of people, and today's drugs usually only suppress it for life.""",
-   "full": [],
+   "full": [
+    ("What 'functional cure' means for hepatitis B", """Hepatitis B is hard to cure because of how the virus hides. When it infects a liver cell, it parks a tiny, stable loop of its DNA in the cell's nucleus, a kind of template the virus can copy from indefinitely. Today's standard pills block the copying, so the virus in the blood drops to undetectable levels, but the template stays, and stopping the pills usually lets the virus come back. That's why most patients take them for life.
+
+A functional cure is the next best thing to wiping out every template: after treatment stops, the virus's surface protein disappears from the blood and stays gone, and the immune system keeps the remaining virus in check on its own. With existing drugs, that happens only rarely. A treatment that achieves it in nearly one in five patients, added to standard care, is a real step, and Science's editors evidently thought so. I couldn't read the underlying trial report this morning, so I've left out the drug's name rather than guess."""),
+   ],
    "sources": ["Science, '2026 Runners-up' and Breakthrough of the Year coverage, Dec 17, 2026, via search summaries", "Xinhua and China Daily on the runners-up list, Dec 18, via search summaries"]},
 
   {"id": "clocks", "label": "Confirmed · Nature paper and phys.org coverage, via search summaries",
