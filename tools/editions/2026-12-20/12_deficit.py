@@ -15,6 +15,8 @@ SECTION = {
 
 **Who should be careful:** people with **kidney disease**, or taking certain blood-pressure drugs (ACE inhibitors, ARBs, some diuretics), can build up too much potassium. Ask a doctor before adding supplements or salt substitutes, which are often potassium chloride.""",
    "full": [
+    ("Why the pills are so small", """If you've ever looked at a potassium supplement in a pharmacy, you may have noticed most contain no more than 99 mg, a tiny fraction of the daily target. That's not an accident. Concentrated potassium tablets can irritate or injure the gut, and the FDA has long required warnings on higher-dose oral products, so over-the-counter makers stay under that line. Higher doses are given by prescription, usually for people losing potassium to diuretics. For everyone else, a baked potato carries several times what a supplement does, along with fiber and everything else food brings."""),
+
     ("The sodium half of the story", """Our ancestors ate a lot of potassium and very little sodium: plants are rich in the first and poor in the second. The modern diet reverses that, mostly through processed and restaurant food, where salt is cheap flavor and preservative. Many researchers think the **ratio** matters as much as either number alone.
 
 That's why the most effective step is often a swap rather than an addition. Replace a bag of chips with a baked potato and you lower sodium and raise potassium in one move. Rinse canned beans to cut their sodium and keep their potassium. Cook with herbs, garlic, lemon and vinegar so food tastes like something without the salt."""),

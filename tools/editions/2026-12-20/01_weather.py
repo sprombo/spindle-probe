@@ -74,6 +74,16 @@ SECTION = {
      ["Tue", "Cold; light snow possible late", "low 30s, low near 17", "Pipes: see Dec 19 Root Cellar"],
    ],
    "full": [
+    ("Your day, hour by hour", """**Morning:** the calmest part of the day. Do the outdoor chores now: bins in, decorations down or tied, car out from under the big tree, gas in the tank if it's low.
+
+**Noon to about 6 p.m.:** the strongest gusts. Stay off I-580 and US 395 north if you can. Indoors, charge everything. If you have a generator, set it up outside, well away from windows, before you need it.
+
+**Evening:** the front passes. Rain becomes snow quickly, and the heavy burst cuts visibility. This is the time not to be driving.
+
+**After midnight:** wet roads freeze. Drip faucets on outside walls if your house has had trouble before.
+
+**Monday morning:** ice on the roads until the sun gets on them. Leave extra time, or start late if you can."""),
+
     ("Why the wind comes first and the snow comes fast", """This is the storm in the order we described yesterday, with one change: the cold front now looks sharper. Ahead of it, strong southwest flow pours over the Sierra and down into the valleys. That's the wind, and it's mild and mostly dry, because the mountains wring the moisture out on the way over.
 
 When the front arrives this evening, the temperature drops quickly and whatever moisture survives the crossing falls as rain, then snow. A sharp front makes for a short, intense band: KOLO says the passes could see **2 to 3 inches an hour** at the peak, with whiteouts. In the valley the same band means a brief burst that can drop visibility suddenly. It won't last, but it's the worst moment to be on the freeway.

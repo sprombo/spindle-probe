@@ -41,6 +41,10 @@ So the useful question for the next week is the first one. If the Lean proof com
 
 **Verification:** some results were checked by human experts, some in Lean. Lean code is public for **two** results so far; six papers are waiting on code. Nothing is peer-reviewed.""",
    "full": [
+    ("What a '1/5-approximate' Nash equilibrium means", """A Nash equilibrium is a set of strategies where no player can do better by changing only their own. John Nash proved in 1950 that one always exists, but finding it can be computationally hopeless for big games; it's believed to be intractable in general. So theorists settle for approximations: strategies where no player could gain more than some fraction of the maximum payoff, epsilon, by switching.
+
+For two-player games with payoffs scaled between 0 and 1, simple polynomial-time methods have long been known to reach epsilon around one-third, and pushing that number lower has been slow, hard work. Google's claim is a method that guarantees one-fifth. In practice, that means a computer could find, efficiently and with a proof, strategies that are closer to stable than any known method guaranteed before. It matters for economists and for anyone designing auctions or markets; it won't change your Sunday."""),
+
     ("Why 'proven' matters in the factoring claim", """This one is easy to misread as "Google made factoring faster," which would worry anyone who uses RSA encryption. It doesn't say that. The number field sieve already factors numbers at roughly L[1/3] speed in practice; that's why RSA keys are 2048 bits and up. What's been missing for 36 years is a **rigorous proof** that it, or some algorithm, always runs that fast, without relying on unproven assumptions about how often certain numbers are smooth.
 
 If Cogentic's proof holds, the practical security of RSA doesn't change at all. What changes is that a widely trusted assumption becomes a theorem. That's the kind of result mathematicians value enormously and that has no effect on your bank."""),

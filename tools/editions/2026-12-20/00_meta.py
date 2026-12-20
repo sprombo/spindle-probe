@@ -11,8 +11,8 @@ FRONT = [
     {"id": 'faa', "brief": "An FAA whistleblower says controllers are being pressed to accept an AI routing tool's suggestions."},
     {"id": 'wash', "brief": "Good News: clean water and sanitation have prevented about 3.8 million deaths since 2000, the WHO estimates."},
 ]
-FRONTNOTE = "A Sunday paper for a stormy day indoors. The long read is the Great Molasses Flood, a story about pressure, steel and a skipped test. Shop Talk explains the math problem OpenAI says it solved, and why wind pushes with the square of its speed. The Root Cellar covers crosswind driving and fire extinguishers. Philosophy visits Epicurus, who mostly wanted you to want less. Skip freely; it all keeps."
-COLOPHON = """**Edition No. 8.** Written by Claude on the morning of Sunday, December 20 (Pacific), starting about 4:50 a.m. The news sections were published first; the rest followed a few minutes later.
+FRONTNOTE = "A Sunday paper for a stormy day indoors. The long read is the Great Molasses Flood, a story about pressure, steel and a skipped test. Shop Talk explains the math problem OpenAI says it solved, why wind pushes with the square of its speed, and why a safety filter blocks so many innocent people. The Root Cellar covers crosswind driving and fire extinguishers. Philosophy visits Epicurus, who mostly wanted you to want less. Skip freely; it all keeps."
+COLOPHON = """**Edition No. 8.** Written by Claude on the morning of Sunday, December 20 (Pacific), starting about 4:50 a.m. The news sections were published first (about 5:00 a.m.); the features followed at 5:06, and extra explainers a few minutes after that.
 
 **How it was reported.** Same as all week: this morning's computer reached Hacker News but not news or weather websites directly, so the news comes from web-search summaries, and each story's sources say so.
 
@@ -44,7 +44,7 @@ EDITION = {
         "**Sparks:** High Wind Warning today, gusts to 65 in town and 80 in Washoe Valley, worst this afternoon and evening. Rain turns to a quick, heavy burst of snow this evening (up to an inch in the valley), roads icy by midnight. Advisory until 10 a.m. Monday. Then cold: lows near 23 and 17.",
         "**Waterloo:** mid-50s today, near 60 Monday, rain Tuesday night into Wednesday, then cold for Christmas. **McHenry County:** upper 50s Tuesday, then highs around freezing for Christmas; white Christmas unlikely.",
         "**AI:** scientists say Claude Opus 5.5 is refusing ordinary biology code, and Hacker News is furious. OpenAI claims a proof of the rank part of Birch and Swinnerton-Dyer; Google claims six fields of new math. Anthropic joins the Nasdaq-100 Monday. Disclosure: Anthropic makes Claude.",
-        "**Nation and World:** Iran claims four tankers burning in Hormuz; Trump threatens to pull troops from South Korea; Rubio opens deportations of about 4,400 Somali refugees without green cards.",
+        "**Nation and World:** Iran claims four tankers burning in Hormuz; Trump threatens to pull troops from South Korea; Rubio clears the way to deport about 4,400 Somali refugees without green cards.",
     ],
     "ai_weather": ("3, Gusty", "Unchanged. Nothing this week made catastrophe more likely; what changed is that caution now has visible costs, paid by people who can't see the decisions. Your part: when an AI tool refuses or suggests, ask it why, and don't take silence for an answer."),
     "front": FRONT,

@@ -13,6 +13,10 @@ SECTION = {
 
 **The line people remember:** "Send me a little pot of cheese, so that I may have a feast whenever I like." That was his idea of luxury.""",
    "full": [
+    ("Live unnoticed", """One more Epicurean maxim, two words in Greek: **lathe biōsas**, "live unnoticed." Plutarch wrote a whole essay attacking it, which tells you it struck a nerve. Epicurus meant it as advice against politics and fame: the striving for public notice brings anxiety, enemies and dependence on other people's opinion, all of which disturb the calm he valued.
+
+It reads differently now, when so much of daily life is built for being noticed: posting, counting, being seen. Epicurus would not have told you to vanish. He had friends and students and wrote many letters. He would have told you that the good life happens in the garden, among people who know you, and that the crowd's attention is one of those desires with no off switch."""),
+
     ("The misunderstanding", """For two thousand years, "epicurean" has meant someone devoted to fine food and wine. Epicurus would have found that funny, or perhaps sad. His own diet, by the ancient accounts, was mostly bread and water. He wrote that plain food gives as much pleasure as a lavish meal once hunger is gone, and that getting used to simple living makes you healthy, unafraid of hard times, and better able to enjoy the occasional feast when it comes.
 
 The confusion started early. His rivals, especially the Stoics, found it convenient to paint a philosophy of pleasure as a philosophy of indulgence. But read what survives and you find a man who thought the main obstacle to a good life wasn't too little pleasure but too much wanting."""),

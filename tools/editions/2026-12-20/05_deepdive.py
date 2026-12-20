@@ -17,8 +17,8 @@ def tank_drawing(w=800, h=430):
             out.append('<circle cx="%.1f" cy="%.1f" r="1.8" fill="#000"/>' % (x0 + 12 + k * (x1 - x0 - 24) / 11.0, y + rh - 4))
     out.append('<path d="M%d %d Q%d %d %d %d" fill="#ccc" stroke="#000" stroke-width="2"/>' % (x0, top, (x0 + x1) / 2, top - 40, x1, top))
     out.append('<ellipse cx="%d" cy="%d" rx="18" ry="14" fill="#fff" stroke="#000" stroke-width="3"/>' % (x0 + 70, base - 22))
-    out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000" stroke-width="2"/>' % (x0 + 70, base - 36, x0 + 70, base - 130))
-    out.append('<text x="%d" y="%d" font-size="15" text-anchor="middle">manhole</text>' % (x0 + 70, base - 136))
+    out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000" stroke-width="2"/>' % (x0 + 88, base - 26, x0 + 150, base - 26))
+    out.append('<rect x="%d" y="%d" width="74" height="22" fill="#fff"/><text x="%d" y="%d" font-size="15">manhole</text>' % (x0 + 152, base - 40, x0 + 156, base - 23))
     out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000"/>' % (x0 - 20, base, x1 + 20, base))
     # dimension lines
     out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000"/><text x="%d" y="%d" font-size="16" text-anchor="middle">about 90 ft across</text>' % (x0, base + 22, x1, base + 22, (x0 + x1) / 2, base + 42))
@@ -36,7 +36,7 @@ def stress_chart(w=800, h=320):
     # sigma = rho g h r / t ; rho 1400 kg/m3, h 14.6 m, r 13.7 m
     rho, g, hh, r = 1400.0, 9.81, 14.6, 13.7
     left, bottom, top, right = 90, h - 50, 20, 30
-    ts = [0.5, 0.6, 0.687, 0.8, 0.9, 1.0]
+    ts = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
     def sig(t_in): return rho * g * hh * r / (t_in * 0.0254) / 6.895e6  # ksi
     ymax = 40.0
     def X(t): return left + (w - left - right) * (t - 0.45) / 0.6
@@ -62,7 +62,7 @@ def stress_chart(w=800, h=320):
         out.append('<text x="%.1f" y="%d" font-size="15" text-anchor="middle">%.2f</text>' % (X(t), bottom + 20, t))
     out.append('<text x="%d" y="%d" font-size="16" text-anchor="middle">bottom plate thickness, inches</text>' % ((left + w - right) / 2, h - 8))
     out.append('<text x="%d" y="%.1f" font-size="15">solid plate</text>' % (w - right - 110, Y(sig(1.0)) + 22))
-    out.append('<text x="%d" y="%.1f" font-size="15">through a riveted seam</text>' % (w - right - 210, Y(sig(1.0) / 0.7) - 8))
+    out.append('<text x="%d" y="%.1f" font-size="15">through a riveted seam</text>' % (w - right - 210, Y(sig(1.0) / 0.7) - 16))
     out.append('</svg>')
     return "".join(out)
 
@@ -124,6 +124,16 @@ In 2014, structural engineer **Ronald Mayville** went back to the original drawi
 In 2016, a team of fluid physicists including **Nicole Sharp** and colleagues at Harvard studied the wave itself. Molasses gets dramatically thicker as it cools. On that warm January afternoon, the molasses came out of the tank warm and runny, which is why it moved so fast. As it spread out over the cold street in the winter air, it cooled and thickened. People who survived the impact were then trapped in a fluid that was stiffening around them. Rescuers couldn't pull them free. That's why the death toll was so high for a "flood" that was, by the evening, only a few feet deep.
 
 And the warm day had one more role. The temperature had jumped sharply in two days, and the fresh, warmer molasses added just before the failure may have made things worse. Researchers have suggested the warm-up raised the pressure inside or added thermal stress, though nobody can prove which straw broke it."""),
+    ("Brittle steel and cold days", """The low manganese finding deserves its own paragraph, because it connects the molasses tank to a whole family of 20th-century failures.
+
+Ordinary carbon steel has a split personality. At room temperature it's **ductile**: overload it and it stretches, bends and tears slowly, giving warning. Below a certain temperature, it turns **brittle**: a crack runs through it at hundreds of meters a second, with almost no stretching. The temperature where it switches is called the ductile-to-brittle transition, and it depends heavily on the steel's chemistry. Manganese, in the right ratio to sulfur and carbon, pushes the transition lower, keeping the steel tough in the cold. Steel short of manganese can turn brittle at temperatures you'd meet on a winter day in Boston.
+
+Engineers would learn this lesson again, the hard way, with the **Liberty ships** of World War II, some of which cracked in half in cold water, and earlier still with the steel of the **Titanic**, whose plates and rivets have been studied for the same weakness. The test that reveals the problem, the **Charpy impact test**, swings a pendulum into a notched bar of steel and measures how much energy it absorbs as it breaks, at different temperatures. Charpy published it in 1901. Nobody ran it on the molasses tank's steel. It wouldn't have been required."""),
+    ("What a water test proves", """It's worth being precise about what the skipped test would have shown, because it's the crux of the case.
+
+A **hydrostatic proof test** fills a vessel with water and watches it. Water was the right test liquid for two reasons. First, it's cheap and harmless if the tank leaks or fails. Second, molasses is about 1.4 times as dense as water, so a tank full of water carries only about **70 percent of the stress** a tank full of molasses does. Passing the water test wouldn't have proved the tank could hold molasses. But **failing** it, or leaking badly during it, would have been an unmistakable warning before anyone loaded the real product.
+
+Modern codes for storage tanks handle this the other way around: they design for the actual liquid's density, then test with water, and they require weld or rivet inspection, material certificates and calculations stamped by an engineer. Every one of those steps would have caught something in 1915. None was done, because none was required, and because the treasurer had a ship arriving."""),
     ("What it teaches", """Engineers like the molasses flood because it's a clean lesson with a sticky surface. Strip away the strangeness and it's the same story as most failures in this section: a schedule beat a test.
 
 The proof test with water was the single cheapest thing that could have saved it. It would have shown the leaks before the molasses went in. It might have shown the tank couldn't hold a full load at all. Arthur Jell skipped it to make a delivery date. When the tank leaked, the warning was treated as a cosmetic problem and painted over. And when it failed, the company's first move was to blame someone else.

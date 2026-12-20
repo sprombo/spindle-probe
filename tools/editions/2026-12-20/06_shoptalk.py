@@ -94,6 +94,12 @@ If the rank part holds, it's still a historic result. The machine-checked proof 
 **On a vehicle (staff estimate):** take the side of a box truck as roughly 8 by 20 feet, 160 square feet, and a drag coefficient around 1 for a flat side. At 80 mph that's on the order of **2,600 pounds of sideways force.** A sedan's side, call it 50 square feet with a lower coefficient, gets a few hundred pounds at 65. Those are rough numbers with stated guesses, but they show why the warning names "high-profile vehicles.\" """,
    "art": [(wind_chart(), "Velocity pressure versus wind speed, from the basic ASCE 7 relation q = 0.00256 V² (pounds per square foot, V in mph, sea-level air). Real design loads multiply this by factors for height, terrain and shape. Reno sits about 4,500 feet up, where the air is roughly 15 percent thinner, so actual pressures here are somewhat lower. Staff drawing.")],
    "full": [
+    ("Your back fence, worked out (staff estimate)", """Take one 6-foot-tall, 8-foot-wide solid wood fence panel: 48 square feet. In an 80 mph gust, velocity pressure is about 16 psf at sea level, a bit less up here. Solid freestanding walls have force coefficients somewhat above 1 in the building code; call it 1.2. That's roughly **900 pounds** of push on one panel.
+
+That force acts, on average, at mid-height, 3 feet up. So the post at the bottom has to resist a bending moment of about 900 times 3, around **2,800 foot-pounds**, shared between the posts on either side. That's why fences fail at the base: posts rotted at the soil line, or set in shallow footings, lean over in a big gust long before the boards break. A fence that has been leaning a little since the last storm is telling you which post will go first.
+
+All of those are rough figures with stated assumptions. A board-on-board or slatted fence, with gaps, sees much less force, which is why the old trick of removing every other board before a known windstorm works."""),
+
     ("Where the square comes from", """Air has mass. When wind hits a wall and stops, the wall has to take away the air's momentum. The mass of air arriving each second grows with the wind speed, and the momentum each bit carries also grows with the speed. Multiply the two and you get speed squared. That's the whole derivation, and it's the same reason a car's drag grows with the square of its speed, and why highway fuel economy falls off so fast above 65.
 
 The 0.00256 is half the air density, about 0.0765 pounds per cubic foot at sea level divided by the gravitational constant, converted from feet per second to miles per hour. At Reno's elevation the air is less dense, and the same wind speed pushes a bit less hard, by something like 15 percent. The square still rules."""),
@@ -105,4 +111,44 @@ Most structures and vehicles have some give and some inertia, so a gust that's v
 That's why crosswinds feel worse at speed: the steering corrections have to happen faster, the gusts arrive in quicker succession, and a lane change in the middle of one is the worst moment. The Root Cellar has the driving advice."""),
    ],
    "sources": ["ASCE/SEI 7, Minimum Design Loads and Associated Criteria for Buildings and Other Structures, velocity pressure equation (basic form)", "Standard fluid-mechanics texts on dynamic pressure, q = ½ρV²", "Vehicle side-force figures are the staff's own estimates, with assumptions stated in the text"]},
+  {"id": "classifier", "label": "Explainer · How safety filters work; numbers are a staff hypothetical · Disclosure: Anthropic makes Claude, which writes this paper",
+   "headline": "Why a safety filter blocks the postdoc: thresholds, base rates and the arithmetic of rare events",
+   "condensed": """**The setup:** most AI labs guard their models with **classifiers**, smaller models that read a conversation and output a score: how likely is this to be, say, weapons-related biology? Above a **threshold**, the session is blocked.
+
+**The catch is the base rate.** Truly dangerous requests are **rare**; ordinary biology is **common.** That means even a very accurate classifier blocks far more innocent people than dangerous ones.
+
+**A staff hypothetical, not Anthropic's numbers:** imagine 1 in 100,000 biology sessions is genuinely dangerous. Imagine a classifier that catches **99 percent** of those and wrongly flags only **1 percent** of ordinary ones. Out of 10 million sessions, it catches about **99 dangerous** ones, and blocks about **100,000 innocent** ones. Roughly a thousand false alarms for every true one.
+
+**The lever is the threshold.** Raise it and false alarms fall, but more dangerous sessions slip through. Lower it and the reverse. There is no setting that makes both numbers small when the thing you're hunting is that rare.""",
+   "full": [
+    ("Why this isn't a bug you can simply fix", """Engineers will recognize this as the same problem as airport screening, spam filters and medical screening tests. The math is Bayes' rule. When the condition is rare, the **positive predictive value** of a test, the chance that a flagged case is truly positive, is low unless the false-positive rate is extraordinarily small.
+
+To get a classifier where most flags are real, the false-positive rate would have to be well below the base rate. In the hypothetical above, that's below one in 100,000. Nobody can build a text classifier that precise for something as fuzzy as "dangerous biology," because the dangerous and the ordinary share most of their vocabulary. A cell-culture protocol for a vaccine and one for something worse can look alike for pages."""),
+    ("What labs can do instead", """Several things help, and none is magic.
+
+**Context:** a classifier that knows who the user is (a verified lab at a university) can use a different threshold. That's what researcher-access programs are for. The complaint in the Watchtower is that the program doesn't work in practice.
+
+**Granularity:** instead of blocking the whole session, block only the specific answer, and let the rest of the work continue. A blood-cell analysis pipeline almost never needs the dangerous part of biology.
+
+**Escalation instead of refusal:** route borderline cases to a slower, more careful review, human or machine, rather than a hard no.
+
+**Telling the user:** a flag that says "this looked like X; here's how to appeal" turns a false positive from a dead end into a correction. It also gives the lab the data to tune the threshold.
+
+The lesson of the arithmetic is that some false alarms are unavoidable. The lesson of good engineering is that you design the system so a false alarm costs a minute, not a month."""),
+   ],
+   "sources": ["Standard statistics of screening tests (Bayes' rule, positive predictive value)", "Public descriptions of constitutional and input/output classifiers by AI labs, general", "All numbers in the example are a staff hypothetical for illustration, not any company's figures"]},
+  {"id": "duplex", "label": "Explainer · Signal processing, textbook",
+   "headline": "How a voice assistant can listen while it talks: the echo canceller, the oldest trick in your phone",
+   "condensed": """**The problem:** if a phone plays the assistant's voice out of its speaker while its microphone listens for you, the microphone hears **the assistant itself**, louder than you, because the speaker is centimeters away. Without help, a full-duplex system would interrupt itself constantly.
+
+**The fix:** an **acoustic echo canceller.** The phone knows exactly what signal it sent to the speaker. It builds a running model of how that sound travels to the microphone (bouncing off your face, the table, the room) and **subtracts** the predicted echo from what the microphone picks up. What's left is, ideally, just you.
+
+**The clever part:** the room changes constantly, every time you move your hand, so the model is an **adaptive filter** that re-learns many times a second. The classic algorithm, the **least mean squares** filter, was published by Bernard Widrow and Ted Hoff in 1960, and versions of it still run in nearly every speakerphone.""",
+   "full": [
+    ("Double talk, the hard case", """The adaptive filter learns by watching the error: whatever's left after subtracting its echo prediction. If only the speaker is playing, all of that error is the filter's mistake, and it can safely adjust. But when you talk at the same time, which engineers call **double talk**, the error includes your voice, and a naive filter will try to "learn" your voice away, smearing its model and letting echo leak through.
+
+So echo cancellers include a **double-talk detector** that freezes or slows learning when both sides are active. Getting that right is most of the art. Modern systems add a neural network after the classic filter to clean up the residue, and the newest voice models are trained end to end on audio that includes their own echo, so they learn to ignore themselves. But the subtraction trick underneath is the same one that made speakerphones usable in the 1970s."""),
+    ("Why your car is the hardest room", """A car is a small, hard-walled box with loud speakers close to the microphones and a lot of road noise, which is why in-car voice calls are often the worst. It's also why automakers put microphone arrays in the headliner: several microphones can steer a "beam" of sensitivity toward the driver's mouth and away from the speakers, and give the echo canceller an easier job."""),
+   ],
+   "sources": ["B. Widrow and M. E. Hoff, 'Adaptive switching circuits,' IRE WESCON Convention Record (1960)", "Standard texts on adaptive filtering and acoustic echo cancellation (e.g. Haykin, Adaptive Filter Theory)", "ITU-T recommendations on echo cancellers, general"]},
  ]}

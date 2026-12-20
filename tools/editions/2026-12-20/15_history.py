@@ -35,4 +35,13 @@ It also had a scare. In 1955, during an experiment, part of the core melted, the
 The Purchase had been agreed in Paris in April and ratified by the Senate in October, for about **$15 million.** Upper Louisiana followed in a ceremony in **St. Louis** in March 1804, a day still remembered there as Three Flags Day, because Spain's flag came down first, then France's went up for a day, then America's.""",
    "full": [],
    "sources": ["Library of Congress and National Archives on the Louisiana Purchase", "Missouri Historical Society on Three Flags Day (March 9-10, 1804)"]},
+  {"id": "dec20-briefs", "label": "History · In brief",
+   "headline": "Also on December 20: a secession, a handover and an invasion",
+   "condensed": """**1860:** South Carolina's convention votes to secede from the Union, the first state to do so, six weeks after Lincoln's election.
+
+**1989:** the United States invades Panama to remove Manuel Noriega. He surrenders in early January.
+
+**1999:** Portugal hands Macau back to China, ending more than four centuries of Portuguese administration, the last European colony in Asia.""",
+   "full": [],
+   "sources": ["Library of Congress and National Archives timelines", "US Army Center of Military History on Operation Just Cause", "Coverage of the Macau handover, Dec 20, 1999"]},
  ]}

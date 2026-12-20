@@ -26,7 +26,11 @@ SECTION = {
 **What code looks like when you're blind (405):** a programmer describes working by screen reader at a speech rate most of us couldn't follow. Commenters wondered whether he hears code faster than they read it.
 
 **City wikis (307):** an essay arguing local wikis could make the web fun again. Commenters pointed to LocalWiki, which already hosts dozens, and to the usual problem: the smaller the community, the fewer the moderators.""",
-   "full": [],
+   "full": [
+    ("What DECT is, for the curious", """DECT (Digital Enhanced Cordless Telecommunications) is the European-born standard behind most cordless home phones. In the US it runs at about 1.9 GHz, under the "DECT 6.0" marketing name, away from crowded Wi-Fi bands. It's a time-division system: each 10-millisecond frame is split into slots, half for the base station to talk and half for handsets, and phones take turns very fast.
+
+Doing that on a general-purpose microcontroller with no DECT radio chip means generating and decoding the modulation in software, with tight timing, which is why the commenters were impressed. It's also why the code's author warns it's set for US frequencies only. Other countries' DECT bands are different and, in some, using unapproved radio gear is illegal."""),
+   ],
    "sources": ["Hacker News items 50972864, 50967977, 50965110, 50955613 via the public HN API, Dec 20, 2026"]},
 
   {"id": "pulse-odd", "label": "Pulse · Hacker News, read directly; underlying stories not independently checked",
