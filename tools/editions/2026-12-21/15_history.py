@@ -18,7 +18,7 @@ def trajectory(w=800, h=280):
 
 SECTION = {
  "name": "This Day in History", "writer": "Professor Dusty Footnote",
- "intro": "December 21: three people leave Earth, a newspaper invents a puzzle, and a crime is solved from a fragment the size of a fingernail.",
+ "intro": "December 21: three people leave Earth, a newspaper invents a puzzle, a cartoon learns depth, and a crime is solved from a fragment the size of a fingernail.",
  "stories": [
   {"id": "apollo8", "label": "History · 1968",
    "headline": "1968: Apollo 8 launches, and for the first time people leave Earth's gravity behind",
@@ -42,6 +42,16 @@ SECTION = {
 **Then the craze:** in 1924, a new publishing house, **Simon & Schuster**, made its first book a collection of crosswords. It sold so well that newspapers that had sniffed at puzzles started printing them. The New York Times held out until **1942**, then gave in during the war; an editor there reportedly argued that readers needed something to do during blackouts.""",
    "full": [],
    "sources": ["Smithsonian Magazine and Library of Congress accounts of Arthur Wynne's 1913 puzzle", "Simon & Schuster company history", "The New York Times on its first crossword (Feb 15, 1942)"]},
+
+  {"id": "snowwhite", "label": "History · 1937",
+   "headline": "1937: 'Snow White' premieres, and a camera built like a glass bookcase makes cartoons look deep",
+   "condensed": """**What happened:** on **December 21, 1937**, Walt Disney's **Snow White and the Seven Dwarfs** premiered at the Carthay Circle Theatre in Los Angeles: the first full-length cel-animated feature from an American studio. Hollywood had called it "Disney's Folly," on the theory that nobody would sit through 80-odd minutes of cartoon. The premiere audience reportedly wept at the end, and the film became one of the biggest hits of its era.
+
+**The engineering:** the studio's big technical bet was the **multiplane camera**, a tall vertical rig that held painted layers of scenery on separate sheets of glass at different distances below a camera pointing straight down. Moving the layers at different speeds, or racking focus through them, gave a sense of depth that flat animation couldn't: when the camera "moved into" a forest, the near trees slid past faster than the far ones, as they do in life. Disney had tested it on a short, **The Old Mill**, earlier in 1937, which won an Academy Award, and the studio later received a technical Academy Award for the camera.
+
+**Why it's here:** it's a lovely example of solving an artistic problem with mechanical engineering: parallax, built from glass, steel and very patient camera operators. Modern animation does it with software layers and virtual cameras, but the idea is the same one.""",
+   "full": [],
+   "sources": ["Walt Disney Family Museum and Library of Congress National Film Registry notes on Snow White and the multiplane camera", "Academy of Motion Picture Arts and Sciences award records (The Old Mill, 1937)"]},
 
   {"id": "lockerbie", "label": "History · 1988 · Reported from the official accident report",
    "headline": "1988: Pan Am Flight 103 is destroyed over Lockerbie, and investigators rebuild a jumbo jet from its pieces",

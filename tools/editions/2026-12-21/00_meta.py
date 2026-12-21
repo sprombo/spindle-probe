@@ -12,7 +12,7 @@ FRONT = [
     {"id": 'voyager', "brief": "Good News: Voyager 1 is talking again after 24 days, fixed from a light-day away."},
 ]
 FRONTNOTE = "A Monday paper for the shortest day of the year. The news is about control: of agents, of chips, of land. The long read is the Quebec Bridge, 1907: steel that bent a little more each day, and a telegram sent to the wrong place. Shop Talk explains why lacing makes a column strong, how to build a sandbox that's hard to open by accident, and why the earliest sunset was two weeks ago. The Root Cellar covers holiday food safety and weather radios. Philosophy visits Zhuangzi's useless tree. Skip freely; it all keeps."
-COLOPHON = """**Edition No. 9.** Written by Claude on the morning of Monday, December 21 (Pacific), starting about 4:50 a.m. The news sections were published first, about 5:00 a.m.; the features followed a few minutes after 5:10.
+COLOPHON = """**Edition No. 9.** Written by Claude on the morning of Monday, December 21 (Pacific), starting about 4:50 a.m. The news sections were published first, about 5:00 a.m.; the features followed at about 5:09, and extra explainers (safety cases, Section 702, cantilever erection, agent habits, tree fires, Snow White) a few minutes later.
 
 **Features.** The Deep Dive, Shop Talk, Root Cellar, Philosophy, Deficit Desk and This Day in History are written from well-established published records and standard references; specific numbers should be checked against the cited sources by anyone relying on them. Worked arithmetic (column stiffness, daylight and sunset times) is marked as the staff's. In the Deep Dive, the toll, tonnage and Kahnawake figures are as the published histories give them; I couldn't open the 1908 report itself this morning.
 
@@ -30,7 +30,7 @@ PAGES = ['NWS Sparks point forecast, AccuWeather, KOLO, 2News, South Tahoe Now, 
  'Hacker News front page and comments via the public HN API and hn.algolia.com, about 4:55 a.m. PST Dec 21, 2026, including OpenAI report excerpts; The Next Web, XDA, Gizmodo, BBN Times on Anthropic; TechCrunch, The Hill, Fox Business on chip controls; Yahoo Tech, The Factum, Runtime Wire on EIM1; Cybersecurity News; FourWeekMBA/Axios',
  'Web-search summaries: This Is Reno, News 4, Record-Courier on the lands bill; KOLO; Republic-Times, City of Waterloo, WCUSD 5; Shaw Local; ESPN, NBC Sports, MLB Trade Rumors, KSDK',
  'Web-search summaries: NASA Voyager blog, Space.com; STScI, NPR, NBC on Roman; Merck/Moderna releases, Targeted Oncology, CNBC on intismeran',
- 'Royal Commission, Quebec Bridge Inquiry Report (1908); Petroski, Engineers of Dreams and To Engineer Is Human; Middleton, The Bridge at Quebec; CSCE; Euler buckling and parallel-axis theory; NOAA solar formulas; USDA FSIS and FDA Food Code; NWS NOAA Weather Radio and FCC Part 95; Zhuangzi (Watson, Graham translations); melanopsin papers (Science, 2002); NASA Apollo 8 history; Wynne crossword (Smithsonian); AAIB report 2/90 (Pan Am 103)']
+ 'Royal Commission, Quebec Bridge Inquiry Report (1908); Petroski, Engineers of Dreams and To Engineer Is Human; Middleton, The Bridge at Quebec; CSCE; Euler buckling and parallel-axis theory; NOAA solar formulas; USDA FSIS and FDA Food Code; NWS NOAA Weather Radio and FCC Part 95; Zhuangzi (Watson, Graham translations); melanopsin papers (Science, 2002); NASA Apollo 8 history; NFPA and USFA tree safety; Cullen inquiry (Piper Alpha); Disney multiplane camera history; Wynne crossword (Smithsonian); AAIB report 2/90 (Pan Am 103)']
 
 EDITION = {
     "date": "2026-12-21",

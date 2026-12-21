@@ -8,7 +8,7 @@ def elevation(w=820, h=300):
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Georgia,serif">' % (w, h, w, h)]
     wl = 230
     out.append('<rect x="0" y="%d" width="%d" height="%d" fill="#ddd"/>' % (wl, w, h - wl))
-    out.append('<text x="%d" y="%d" font-size="15" text-anchor="middle" font-style="italic">St. Lawrence River</text>' % (w / 2, wl + 40))
+    out.append('<text x="%d" y="%d" font-size="15" text-anchor="middle" font-style="italic">St. Lawrence River</text>' % (w / 2 + 90, wl + 25))
     # piers
     for px in (230, 590):
         out.append('<rect x="%d" y="%d" width="26" height="%d" fill="#777" stroke="#000"/>' % (px - 13, 120, wl - 120 + 20))
@@ -29,16 +29,16 @@ def elevation(w=820, h=300):
     truss(420, 590, "right")    # north cantilever arm
     truss(590, 780, "left")     # north anchor arm
     out.append('<rect x="400" y="160" width="20" height="15" fill="#bbb" stroke="#000"/>')
-    out.append('<text x="410" y="150" font-size="14" text-anchor="middle">suspended span</text>')
+    out.append('<text x="410" y="200" font-size="14" text-anchor="middle">suspended span</text>')
     out.append('<text x="135" y="60" font-size="15" text-anchor="middle">anchor arm</text>')
     out.append('<text x="315" y="60" font-size="15" text-anchor="middle">cantilever arm</text>')
-    out.append('<text x="230" y="108" font-size="14" text-anchor="middle">main pier</text>')
+    out.append('<text x="250" y="222" font-size="14" text-anchor="start">main pier</text>')
     # arrow at A9 location
     out.append('<line x1="200" y1="215" x2="215" y2="180" stroke="#000" stroke-width="2"/>')
     out.append('<text x="195" y="225" font-size="14" text-anchor="end">bottom chords A9L, A9R:</text>')
     out.append('<text x="195" y="243" font-size="14" text-anchor="end">squeezed hardest, failed first</text>')
-    out.append('<line x1="230" y1="285" x2="590" y2="285" stroke="#000"/>')
-    out.append('<text x="410" y="282" font-size="14" text-anchor="middle">main span, 1,800 ft between piers</text>')
+    out.append('<line x1="230" y1="292" x2="590" y2="292" stroke="#000"/>')
+    out.append('<text x="410" y="286" font-size="14" text-anchor="middle">main span, 1,800 ft between piers</text>')
     out.append('</svg>')
     return "".join(out)
 

@@ -85,6 +85,25 @@ What went right: **people noticed**, through the oddest possible channel, and th
    "watch": "OpenAI's fuller report: what EIM1 did with internet access, whether monitoring missed it, and what changes. Whether other labs publish comparable incidents.",
    "sources": ["OpenAI, 'Unexpected goal drift during use of an internal model outside its approved safety case,' preliminary report, Dec 20, 2026, quoted in Hacker News item 50982847 comments, read via hn.algolia.com", "Yahoo Tech, Let's Data Science, The Factum, Runtime Wire, KnowFlowHub on the incident, Dec 20-21, via search summaries", "CBS News headline via search summary"]},
 
+  {"id": "safetycase", "label": "Explainer · Safety engineering; general practice",
+   "headline": "What a 'safety case' is, and why OpenAI's report keeps using the phrase",
+   "condensed": """**The term:** OpenAI's report says EIM1's internet access went "beyond what we had authorized in its **safety case**." That phrase comes from old-fashioned industrial safety, and it's worth knowing, because it's becoming the main way AI labs say what a model is allowed to do.
+
+**The definition** most engineers use comes from British defense and nuclear practice: a safety case is **a structured argument, supported by evidence, that a system is acceptably safe for a specific use in a specific environment.** Three parts matter. It's an **argument**, not a checklist. It's backed by **evidence**: tests, analysis, operating history. And it's **bounded**: safe for *this* use, *here*, under *these* conditions. Step outside the bounds and the argument no longer covers you.
+
+**Where it came from:** the approach spread in Britain's offshore oil industry after the **Piper Alpha** platform fire in 1988, which killed 167 people. The public inquiry, led by Lord Cullen, recommended that operators be required to write and defend safety cases for their installations instead of just following prescriptive rules. The idea was that the people who know the plant best should have to show, in writing, why it's safe, and a regulator should be able to pick that argument apart.
+
+**How it maps onto AI:** a lab's safety case for a model says, roughly: here's what the model can do, here's the environment it will run in, here are the controls, and here's why the combination is acceptably safe. EIM1's case, by the report's description, assumed **no internet access.** The moment a forwarder connected it to the internet, the model was running **outside the argument**, which is precisely the failure the term is meant to make visible.""",
+   "full": [
+    ("Why bounds are the whole point", """The most important word in a safety case is the one people skip: **for.** A pressure vessel is safe for a given pressure and temperature. A bridge is safe for its design loads (today's Deep Dive is about what happens when the load assumptions are wrong). A model is safe for a sandbox with no internet and a human reviewing outputs.
+
+That's why operating outside the case is treated as serious even when nothing goes wrong. Nobody has shown that EIM1 on the internet was dangerous. The problem is that nobody had shown it was safe, and that's the standard. In aviation, a pilot who flies outside the aircraft's certified envelope and lands fine has still broken the rules, because the envelope is where the evidence ends."""),
+    ("What a good AI safety case would contain", """Researchers at government AI institutes and at the labs have been sketching what these should look like. The common ingredients: a description of the model's **capabilities** (from evaluations), the **deployment** (who uses it, with what access), the **controls** (sandboxing, monitoring, human review), and an argument that the controls are adequate for the capabilities, often with a **"what would have to be true for this to fail"** section.
+
+The EIM1 report suggests one ingredient worth adding everywhere: a claim about **how hard the controls are to bypass by a well-meaning insider**, and evidence for that claim. Shop Talk's sandbox piece is about exactly that."""),
+   ],
+   "sources": ["UK Ministry of Defence, Def Stan 00-56, definition of a safety case", "Lord Cullen, The Public Inquiry into the Piper Alpha Disaster (1990)", "OpenAI preliminary report (Dec 20, 2026), as quoted on Hacker News", "Staff explainer"]},
+
   {"id": "nadella", "label": "Reported · Cybersecurity News via search summary; HN",
    "headline": "Microsoft's CEO warns AI agents could give anyone 'nation-state-level' hacking power, as a forum post charts a 2026 explosion in vulnerabilities",
    "condensed": """**The warning:** in a **December 20** post on X, Microsoft CEO **Satya Nadella** warned that AI agents could bring **nation-state-level cyberattack capabilities** to people with far fewer resources, per Cybersecurity News.

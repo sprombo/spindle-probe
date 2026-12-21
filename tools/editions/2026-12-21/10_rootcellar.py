@@ -76,4 +76,21 @@ The Reno area is covered by NOAA Weather Radio; the NWS station list gives the l
 **CB:** license-free, 40 channels, older tech, still common with truckers. Range varies wildly with conditions."""),
    ],
    "sources": ["National Weather Service, NOAA Weather Radio All Hazards: frequencies, SAME, station and county listings", "FCC, 47 CFR Part 95 (FRS, GMRS, CB) and GMRS licensing ($35, 10-year term)", "Staff summary"]},
+  {"id": "tree", "label": "Explainer · Fire safety, from NFPA and USFA guidance",
+   "headline": "A dry Christmas tree burns like a torch. Water it every day, and keep it three feet from heat",
+   "condensed": """**Why it matters:** a fresh, well-watered tree is hard to light. A dry one, a few weeks old and forgotten, can be fully involved in flames in well under a minute; fire-safety groups' test videos show it, and they're worth watching once. Tree fires aren't common, but when they happen they're much more likely to be deadly than the average home fire, because they grow so fast.
+
+**The basics (NFPA and the US Fire Administration):**
+- **Water every day.** A cut tree can drink a lot in its first days. If the water drops below the cut, the trunk seals over with sap and stops drinking. A fresh cut of a half inch or so before you set it up helps.
+- **Keep it at least three feet** from any heat source: fireplaces, space heaters, radiators, candles, heat vents, lights that run hot.
+- **Check the lights.** Throw out strings with frayed wires, cracked sockets or loose connections. Use lights listed by a testing lab, and indoor lights indoors. LED strings run much cooler than old incandescent ones.
+- **Turn the lights off** when you go to bed or leave the house.
+- **Don't block exits.** Put the tree where it can't fall across a doorway.
+- **Get rid of it** once it's dry, after the holidays or sooner. A dry tree in the garage or against the house is still a fire hazard. Check the City of Sparks or your hauler for tree recycling.
+
+**The test for dryness:** run your hand along a branch. Needles that fall off easily, or snap rather than bend, mean it's time.""",
+   "full": [
+    ("Why dry wood behaves so differently", """Wood's moisture is a heat sink. Before a living branch can burn, the flame has to boil off the water in it, which soaks up a great deal of energy. A well-watered tree's needles hold a lot of water, and it takes sustained heat to dry them enough to ignite. As a cut tree dries in a warm house, that buffer disappears. Thin needles have a huge surface area for their mass, so once they're dry they ignite almost at once and burn with enough heat to dry and light the branches above. That chain is why a dry tree goes up from the bottom to the ceiling so fast, and why the fix is so simple: keep the water up."""),
+   ],
+   "sources": ["National Fire Protection Association, Christmas tree safety tips", "US Fire Administration, holiday fire safety", "Staff explainer"]},
  ]}
