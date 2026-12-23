@@ -1,7 +1,7 @@
 # Weather Desk, Wed Dec 23, 2026. NWS pages unreachable directly from this run;
 # sources are search-result summaries of NWS products and local outlets.
 
-def travel_windows(w=820, h=330):
+def travel_windows(w=820, h=290):
     """Which parts of which days look bad, by region. Staff reading of forecasts."""
     days = ["Wed 23", "Thu 24", "Fri 25", "Sat 26", "Sun 27"]
     # region: list of (start day index as float, end, level 1 watch / 2 bad)
@@ -9,8 +9,7 @@ def travel_windows(w=820, h=330):
             ("Sparks and Reno", [(1.5, 1.9, 1), (1.9, 2.5, 1), (3.0, 5.0, 1)]),
             ("Iowa, Minn., Wis.", [(0.0, 1.4, 2)]),
             ("McHenry County", [(0.5, 0.8, 2), (0.8, 1.5, 1)]),
-            ("Waterloo", [(0.0, 0.5, 1)]),
-            ("East Coast", [(0.7, 1.8, 1)])]
+            ("Waterloo", [(0.0, 0.5, 1)])]
     left, top = 170, 40
     dw = (w - left - 20) / 5.0
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Georgia,serif">' % (w, h, w, h)]
@@ -23,7 +22,7 @@ def travel_windows(w=820, h=330):
         for a, b, lev in bars:
             out.append('<rect x="%.1f" y="%d" width="%.1f" height="30" fill="%s" stroke="#000"/>' % (left + a * dw, y, (b - a) * dw, "#333" if lev == 2 else "#bbb"))
     for i in range(1, 5):
-        out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#777" stroke-dasharray="4,4"/>' % (left + dw * i, top, left + dw * i, top + 230))
+        out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#777" stroke-dasharray="4,4"/>' % (left + dw * i, top, left + dw * i, top + 190))
     out.append('<rect x="%d" y="%d" width="24" height="18" fill="#333" stroke="#000"/><text x="%d" y="%d" font-size="16">avoid if you can</text>' % (left, h - 36, left + 32, h - 21))
     out.append('<rect x="%d" y="%d" width="24" height="18" fill="#bbb" stroke="#000"/><text x="%d" y="%d" font-size="16">keep an eye on it</text>' % (left + 220, h - 36, left + 252, h - 21))
     out.append('</svg>')
