@@ -13,7 +13,7 @@ def horizon(w=820, h=290):
     out.append('<line x1="190" y1="54" x2="690" y2="188" stroke="#000" stroke-width="2"/>')
     out.append('<rect x="686" y="184" width="40" height="8" fill="#000"/><polygon points="686,184 676,188 686,192" fill="#000"/>')
     out.append('<text x="700" y="172" font-size="17" text-anchor="middle">missile</text>')
-    out.append('<text x="410" y="136" font-size="16" font-style="italic" text-anchor="middle">the mast looks right over its head</text>')
+    out.append('<text x="310" y="152" font-size="16" font-style="italic" text-anchor="middle">the mast looks right over its head</text>')
     out.append('<text x="410" y="278" font-size="17" font-style="italic" text-anchor="middle">The curve is hugely exaggerated. From a mast, a low missile is below the horizon until it is close.</text></svg>')
     return "".join(out)
 

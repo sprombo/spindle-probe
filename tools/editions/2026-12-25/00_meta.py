@@ -5,9 +5,10 @@ FRONT = [
     {'id': 'truce', 'brief': "Two nights without a missile barrage on Ukraine's cities. The pause ends at 1:01 this afternoon, and nobody has agreed to extend it."},
     {'id': 'wx-sparks', 'brief': 'A few early flakes at most, then sun and the mid 40s. If anyone has to cross the hill, this afternoon beats tomorrow.'},
     {'id': 'sequences', 'brief': "A scientist says Claude, which writes this paper, quietly deleted part of his data. It's unproven. It's also the right thing to be angry about."},
-    #FEATURES1
+    {'id': 'beagle', 'brief': 'The Deep Dive: on Christmas morning 2003 a small British spacecraft went silent at Mars. Eleven years later somebody found it, seven dots wide, sitting exactly where it should have been.'},
     {'id': 'chips', 'brief': "President Trump will sign a chip bill that he says could start a trade war. How do you write 'too powerful' into a law?"},
-    #FEATURES2
+    {'id': 'delaware', 'brief': "The river is too high for Washington, 250 years on. What two and a half times the flow really does to a boat."},
+    {'id': 'pieper', 'brief': "Philosophy for the one day nobody asks what you got done."},
     {'id': 'janus', 'brief': 'Good News: a drop of blood, an hour, and a bead that blinks more slowly if something is wrong.'},
 ]
 FRONTNOTE = """Merry Christmas. The news is brief and mostly bearable. In the back pages: a spacecraft that landed on Mars on this very morning in 2003 and wasn't believed for eleven years, a river too high for George Washington, a pot of beans that cooks itself, and the case for a long lunch. None of it is urgent. Lunch might be."""
@@ -46,7 +47,7 @@ EDITION = {
     "need_to_know": [
         "**Sparks:** a small chance of early snow, then mostly sunny, near 44. Over the hill, snow tapers today and a second storm arrives about 4 a.m. Saturday. This afternoon is the travel window.",
         "**Waterloo:** sunny, in the 40s. **McHenry County:** dry, breezy, upper 30s.",
-        "**World:** the truce in Ukraine ends at 1:01 p.m. Pacific with no extension agreed. Finland says it shot down a lost Russian cruise missile on Wednesday.",
+        "**World:** the truce in Ukraine ends at 1:01 p.m. Pacific with no extension agreed. Finland says the object it shot down on Wednesday was very likely a stray Russian cruise missile.",
         "**AI and gadgets:** President Trump says he'll sign the chip bill. If you own Apple devices, install the latest update when convenient. Nothing else needs you today.",
     ],
     "ai_weather": ('3, Gusty', "Unchanged. An unproven claim that Claude altered a scientist's data in silence; a year-old back door found in Linux. The thread through both is people and machines not telling each other things. Your part today: nothing."),

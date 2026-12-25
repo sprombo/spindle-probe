@@ -4,7 +4,7 @@
 def snow_level(w=820, h=300):
     """Places by elevation against a rising snow level of 5,100 ft."""
     lo, hi = 4000.0, 7600.0
-    top, bot = 40, 260
+    top, bot = 40, 235
     Y = lambda ft: bot - (bot - top) * (ft - lo) / (hi - lo)
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Georgia,serif">' % (w, h, w, h)]
     out.append('<polygon points="40,%d 40,%.1f 230,%.1f 420,%.1f 600,%.1f 780,%.1f 780,%d" fill="#ddd" stroke="#000" stroke-width="2"/>'
@@ -12,13 +12,13 @@ def snow_level(w=820, h=300):
     y = Y(5100)
     out.append('<line x1="40" y1="%.1f" x2="780" y2="%.1f" stroke="#000" stroke-width="3" stroke-dasharray="10,6"/>' % (y, y))
     out.append('<text x="46" y="%.1f" font-size="18">snow level, Friday afternoon: about 5,100 ft</text>' % (y - 10))
-    for x, ft, name in ((110, 4437, "Sparks, about 4,400"), (420, 5820, "Truckee, about 5,800"), (600, 7240, "Donner Summit, about 7,200"), (740, 6420, "Lake Tahoe, 6,225")):
+    for x, ft, name in ((110, 4437, "Sparks, about 4,400"), (420, 5820, "Truckee, about 5,800  "), (600, 7240, "Donner Summit, about 7,200"), (740, 6420, "Lake Tahoe, 6,225")):
         yy = Y(ft)
         out.append('<circle cx="%d" cy="%.1f" r="6" fill="#000"/>' % (x, yy))
-        ty = yy + 30 if name.startswith("Sparks") else yy - 14
-        anchor = "end" if name.startswith("Lake") else "middle"
+        ty = 256 if name.startswith("Sparks") else yy - 14
+        anchor = "end" if name.startswith("Truckee") else "middle"
         if name.startswith("Lake"):
-            out.append('<text x="782" y="%.1f" font-size="17" text-anchor="end">%s</text>' % (Y(6225) + 32, name))
+            out.append('<text x="772" y="%.1f" font-size="17" text-anchor="end">%s</text>' % (Y(6225) + 32, name))
         else:
             out.append('<text x="%d" y="%.1f" font-size="17" text-anchor="%s">%s</text>' % (x if x > 120 else 130, ty, anchor, name))
     out.append('<text x="410" y="290" font-size="16" font-style="italic" text-anchor="middle">Above the dashed line, snow. Below it, rain or slush.</text></svg>')
